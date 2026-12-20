@@ -1,0 +1,407 @@
+{
+// ---- Settings ---------------------------------------------------------
+// Paste your Google Apps Script web app URL (ends in /exec) between the quotes
+// to send every enquiry to your Google Sheet. See README.md.
+// Left empty, the form falls back to Netlify Forms (only works on Netlify).
+const ENQUIRY_ENDPOINT = "";
+
+// Home banner wallpaper. Leave empty for the animated hexagon wallpaper, or put
+// your own image in the img folder and write its path, e.g. "img/hero-wallpaper.jpg".
+// The animated hexagons then play softly over your image.
+const HERO_WALLPAPER = "";
+
+// Property Light YouTube channel link for the "Visit channel" button,
+// e.g. "https://www.youtube.com/@yourchannel". Empty = a YouTube search.
+const YOUTUBE_CHANNEL = "";
+
+// ---- Menu: edit here and it changes on every page -----------------------
+const MENU = [
+  ["home", "Home", "index.html"],
+  ["about", "About Us", "about.html"],
+  ["services", "Our Services", null, [
+    ["advisory", "Property Advisory", "property-advisory.html"],
+    ["management", "Property Management", "property-management.html"],
+    ["resale", "Resale and Rental", "resale-rental.html"],
+    ["build", "Construction and Interiors", "construction-interiors.html"],
+    ["legal", "Legal Verification", "legal-verification.html"],
+    ["loans", "Financial Advisory", "loans.html"]
+  ]],
+  ["careers", "Careers", "careers.html"],
+  ["contact", "Contact Us", "contact.html"]
+];
+
+// Admin invite and password links land on the home page; send them to /admin/.
+if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace("/admin/" + location.hash);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const page = document.body.dataset.page || "home";
+const listOf = d => Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : []);
+const safeWall = u => /^[\w\-./]+\.(jpe?g|png|webp)$/i.test(u || "");
+
+// ---- Header and footer --------------------------------------------------
+const logo = '<img src="img/logo-dark.png" alt="Pragathi" width="144" height="30">';
+const cur = k => k === page ? ' aria-current="page"' : "";
+const item = ([k, label, href, sub]) => sub
+  ? `<li class="dd${sub.some(s => s[0] === page) ? " on" : ""}"><button type="button" class="ddb" aria-expanded="false" aria-controls="sub-${k}">${label}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><ul class="sub" id="sub-${k}">${sub.map(s => `<li><a href="${s[2]}"${cur(s[0])}>${s[1]}</a></li>`).join("")}</ul></li>`
+  : `<li><a href="${href}"${cur(k)}${k === "contact" ? ' class="cta"' : ""}>${label}</a></li>`;
+
+const hdr = $("hdr");
+hdr.innerHTML = `<div class="wrap">
+  <a class="brand" href="index.html" aria-label="Pragathi Proptech, home">${logo}<span class="bsub">Proptech<br>Private Limited</span></a>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <nav aria-label="Main"><ul id="menu">${MENU.map(item).join("")}</ul></nav>
+</div>`;
+
+$("burger").addEventListener("click", e => {
+  const open = hdr.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", open);
+});
+hdr.querySelectorAll(".ddb").forEach(b => b.addEventListener("click", () => {
+  const open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", open);
+  b.parentElement.classList.toggle("show", open);
+}));
+document.addEventListener("click", e => {
+  if (!e.target.closest(".dd")) hdr.querySelectorAll(".dd.show").forEach(d => { d.classList.remove("show"); d.querySelector(".ddb").setAttribute("aria-expanded", "false"); });
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") hdr.querySelectorAll(".dd.show").forEach(d => { d.classList.remove("show"); d.querySelector(".ddb").setAttribute("aria-expanded", "false"); d.querySelector(".ddb").focus(); });
+});
+
+const ftr = $("ftr");
+if (ftr) ftr.innerHTML = `<div class="wrap">
+  <div><a class="brand" href="index.html">${logo}<span class="bsub">Proptech<br>Private Limited</span></a></div>
+  <ul class="flinks">${MENU.flatMap(m => m[3] || [m]).map(m => `<li><a href="${m[2]}">${m[1]}</a></li>`).join("")}</ul>
+  <p class="fcontact"><span class="ci a">Akshyam Towers, 24, 3rd Floor, Madambakkam Main Road, Rajakilpakkam, Chennai - 600073</span><a class="ci p" href="tel:+918838313233">+91 8838313233</a><a class="ci e" href="mailto:pragathiproptech@gmail.com">pragathiproptech@gmail.com</a></p>
+  <p class="copy">© ${new Date().getFullYear()} Pragathi Proptech Private Limited. All rights reserved.</p>
+</div>`;
+
+// ---- Motion: header state, scroll progress, scroll reveals --------------
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const prog = document.createElement("div");
+prog.className = "prog"; hdr.appendChild(prog);
+let ticking = false;
+const onScroll = () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    hdr.classList.toggle("scrolled", scrollY > 8);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  });
+};
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+const REVEAL = "main h2, main .lede, main .note, .svc, .big, .steps li, .acard, .member, .tile, .vcard, .job, .facts, .mv article, .details, .checks li, .faq details, .callout, .quote, .fmsg, form, .about p, .ctaband .wrap > *";
+let revealer = null;
+if (!reduce && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("anim");
+  revealer = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); revealer.unobserve(en.target); }
+  }), { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+}
+const reveal = root => {
+  if (!revealer) return;
+  root.querySelectorAll(REVEAL).forEach(el => {
+    if (el.classList.contains("rv") || el.closest(".hero, .phero")) return;
+    const sibs = [...el.parentElement.children].filter(x => x.matches(REVEAL));
+    el.style.setProperty("--d", Math.min(sibs.indexOf(el), 6) * 80 + "ms");
+    el.classList.add("rv");
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) setTimeout(() => el.classList.add("in"), 30);
+    else revealer.observe(el);
+  });
+};
+reveal(document);
+
+// ---- Smooth scrolling (Lenis) and gentle parallax -----------------------
+if (!reduce && window.Lenis) {
+  try {
+    const lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: { offset: -72 } }); window.__lenis = lenis;
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  } catch { /* native scrolling stays */ }
+}
+const para = reduce ? [] : [[".hero .city", 0.12], [".hero .copy", 0.05], [".phero svg", 0.1]]
+  .map(([sel, k]) => [document.querySelector(sel), k]).filter(p => p[0]);
+if (para.length) {
+  let pt = false;
+  addEventListener("scroll", () => {
+    if (pt) return; pt = true;
+    requestAnimationFrame(() => { pt = false; const y = Math.min(scrollY, 900); para.forEach(([el, k]) => el.style.translate = `0 ${(y * k).toFixed(1)}px`); });
+  }, { passive: true });
+}
+
+// ---- Site settings from site.json (edited in the admin panel) ----------
+const wallUrl = u => String(u || "").replace(/^\//, "");
+fetch("site.json", { cache: "no-cache" }).then(r => r.json()).then(cfg => {
+  const set = (el, u) => { u = wallUrl(u); if (el && safeWall(u)) { el.style.setProperty("--wall", `url("${u}")`); el.classList.add("has-wall"); } };
+  set(document.querySelector(".hero"), cfg.home_banner);
+  set(document.querySelector(".phero"), cfg.page_banner);
+  const yt = $("ytChannel");
+  if (yt && /^https:\/\/(www\.)?youtube\.com\//.test(cfg.youtube_channel || "")) yt.href = cfg.youtube_channel;
+}).catch(() => {});
+
+// ---- Home banner: animated hexagon wallpaper ----------------------------
+const hero = document.querySelector(".hero");
+if (hero) {
+  if (safeWall(HERO_WALLPAPER)) { hero.style.setProperty("--wall", `url("${HERO_WALLPAPER}")`); hero.classList.add("has-wall"); }
+  const cv = document.createElement("canvas");
+  cv.className = "wall"; cv.setAttribute("aria-hidden", "true");
+  hero.prepend(cv);
+  const ctx = cv.getContext("2d");
+  const R = 28, HW = Math.sqrt(3) * R;
+  let W = 0, H = 0, cells = [], sparks = [], ptr = null, run = false;
+  const corner = [...Array(6)].map((_, i) => [Math.cos(Math.PI / 180 * (60 * i - 30)), Math.sin(Math.PI / 180 * (60 * i - 30))]);
+  const size = () => {
+    const dpr = Math.min(innerWidth < 760 ? 1.5 : 2, devicePixelRatio || 1);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cells = [];
+    for (let r = -1, y = 0; y < H + R * 2; r++, y = r * R * 1.5)
+      for (let x = (r & 1) ? HW / 2 : 0; x < W + HW; x += HW) cells.push([x, y]);
+    sparks = [...Array(Math.round(W / (innerWidth < 760 ? 45 : 30)))].map(() => [Math.random() * W, Math.random() * H, 0.4 + Math.random() * 1.4, Math.random() * 6.28]);
+  };
+  const draw = t => {
+    ctx.clearRect(0, 0, W, H);
+    const sx = W * (0.62 + 0.3 * Math.sin(t * 0.00011)), sy = H * (0.45 + 0.35 * Math.cos(t * 0.00017));
+    for (const [x, y] of cells) {
+      const d = Math.hypot(x - sx, y - sy);
+      let v = 0.5 + 0.5 * Math.sin(d * 0.016 - t * 0.0014);
+      v = v * v * v * 0.6;
+      if (ptr) v += Math.max(0, 1 - Math.hypot(x - ptr[0], y - ptr[1]) / 170) * 0.9;
+      v *= 0.3 + 0.7 * (x / W);
+      ctx.beginPath();
+      corner.forEach(([cx, cy], i) => ctx[i ? "lineTo" : "moveTo"](x + cx * (R - 2), y + cy * (R - 2)));
+      ctx.closePath();
+      if (v > 0.35) { ctx.fillStyle = `rgba(14,133,126,${((v - 0.35) * 0.32).toFixed(3)})`; ctx.fill(); }
+      ctx.strokeStyle = `rgba(79,209,197,${(0.045 + v * 0.3).toFixed(3)})`;
+      ctx.lineWidth = 1; ctx.stroke();
+    }
+    for (const p of sparks) {
+      p[1] -= p[2] * 0.25; p[0] += Math.sin(t * 0.001 + p[3]) * 0.15;
+      if (p[1] < -4) { p[1] = H + 4; p[0] = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(p[0], p[1], p[2], 0, 6.283);
+      ctx.fillStyle = `rgba(230,191,85,${(0.25 + 0.35 * Math.sin(t * 0.002 + p[3]) ** 2).toFixed(3)})`; ctx.fill();
+    }
+  };
+  const slow = matchMedia("(max-width: 760px)").matches; let last = 0;
+  const loop = t => { if (!run) return; if (!slow || t - last > 32) { draw(t); last = t; } requestAnimationFrame(loop); };
+  const start = () => { if (run || reduce) return; run = true; requestAnimationFrame(loop); };
+  const stop = () => { run = false; };
+  const heroSize = new ResizeObserver(() => { size(); draw(performance.now()); });
+  heroSize.observe(hero);
+  if (!reduce) {
+    const heroSeen = new IntersectionObserver(es => es[0].isIntersecting && !document.hidden ? start() : stop());
+    heroSeen.observe(hero);
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+    hero.addEventListener("pointermove", e => { const b = hero.getBoundingClientRect(); ptr = [e.clientX - b.left, e.clientY - b.top]; });
+    hero.addEventListener("pointerleave", () => { ptr = null; });
+  }
+}
+
+// ---- Lists from JSON files (awards.json, jobs.json) ---------------------
+const load = (file, el, render, empty, limit, after) => {
+  if (!el) return;
+  fetch(file, { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(items => {
+      let rows = listOf(items).filter(a => a && (a.title || a.name));
+      rows.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
+      if (limit) rows = rows.slice(0, limit);
+      el.innerHTML = rows.length ? rows.map(render).join("") : `<p class="aempty">${empty}</p>`;
+      reveal(el);
+      if (after) after(rows);
+    })
+    .catch(() => { el.innerHTML = `<p class="aempty">${empty}</p>`; });
+};
+
+const initials = n => String(n || "").split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "P";
+const safeSrc = u => /^(https:\/\/|[\w\-./]+$)/.test(u || "") && !/^(javascript|data):/i.test(u) ? u : "";
+
+// ---- Awards: photo + caption cards, with a full-size viewer --------------
+const laurel = `<svg class="laurel" viewBox="0 0 200 160" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8a"/><stop offset=".5" stop-color="#d4a62a"/><stop offset="1" stop-color="#8f6b0e"/></linearGradient></defs>
+  <g fill="url(#gold)">
+    ${[0,1,2,3,4,5,6].map(i => { const a = 200 - i * 17, r = 62, x = 100 + r * Math.cos(a * Math.PI / 180), y = 84 - r * Math.sin(a * Math.PI / 180); return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="13" transform="rotate(${(-a + 90 + 25).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(200 - x).toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="13" transform="rotate(${(a - 90 - 25).toFixed(0)} ${(200 - x).toFixed(1)} ${y.toFixed(1)})"/>`; }).join("")}
+    <path d="M78 52h44v10c0 16-9 27-22 29-13-2-22-13-22-29z"/><path d="M78 56h-10c0 12 6 18 12 19M122 56h10c0 12-6 18-12 19" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <rect x="95" y="90" width="10" height="14"/><rect x="84" y="104" width="32" height="7" rx="2"/>
+  </g></svg>`;
+const awardPic = a => safeSrc(a.photo)
+  ? `<img src="${esc(a.photo)}" alt="${esc(a.title)}" loading="lazy">`
+  : `<div class="aph-ph">${laurel}<span>Award photo</span></div>`;
+const awardEl = $("awardList");
+let awardRows = [];
+load("awards.json", awardEl, (a, i) => `
+  <figure class="acard${i === 0 ? " feat" : ""}" tabindex="0" role="button" aria-label="View ${esc(a.title)}" data-i="${i}">
+    <div class="aph">${awardPic(a)}<span class="ayr">${esc(a.year)}</span></div>
+    <figcaption>
+      <h3>${esc(a.title)}</h3>
+      <p class="by">${esc(a.by)}</p>
+      ${a.caption || a.note ? `<p class="cap">${esc(a.caption || a.note)}</p>` : ""}
+      ${a.sample ? '<span class="tag">Sample, replace</span>' : ""}
+    </figcaption>
+  </figure>`, "Our awards will be listed here soon.", Number(awardEl?.dataset.limit) || 0, rows => { awardRows = rows; });
+
+if (awardEl) {
+  const lb = document.createElement("dialog");
+  lb.className = "lb";
+  lb.innerHTML = `<button type="button" class="lbx" aria-label="Close">×</button><button type="button" class="lbn lbp" aria-label="Previous award">‹</button><figure><div class="lbimg"></div><figcaption><span class="ayr"></span><h3></h3><p class="by"></p><p class="cap"></p></figcaption></figure><button type="button" class="lbn lbnx" aria-label="Next award">›</button>`;
+  document.body.appendChild(lb);
+  let at = 0;
+  const show = i => {
+    at = (i + awardRows.length) % awardRows.length;
+    const a = awardRows[at];
+    lb.querySelector(".lbimg").innerHTML = awardPic(a);
+    lb.querySelector(".ayr").textContent = a.year ?? "";
+    lb.querySelector("h3").textContent = a.title ?? "";
+    lb.querySelector(".by").textContent = a.by ?? "";
+    lb.querySelector(".cap").textContent = a.caption || a.note || "";
+    lb.querySelectorAll(".lbn").forEach(b => b.hidden = awardRows.length < 2);
+  };
+  const open = i => { if (!awardRows.length) return; show(i); try { lb.showModal(); } catch { lb.setAttribute("open", ""); } };
+  awardEl.addEventListener("click", e => { const c = e.target.closest(".acard"); if (c) open(Number(c.dataset.i)); });
+  awardEl.addEventListener("keydown", e => { const c = e.target.closest(".acard"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(Number(c.dataset.i)); } });
+  lb.querySelector(".lbx").addEventListener("click", () => lb.close());
+  lb.querySelector(".lbp").addEventListener("click", () => show(at - 1));
+  lb.querySelector(".lbnx").addEventListener("click", () => show(at + 1));
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+}
+
+// Team tiles: one per person in team.json (name, title, photo)
+const teamHex = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l38 22v44L50 94 12 72V28z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="40" r="13" fill="currentColor"/><path d="M26 78c3-14 13-22 24-22s21 8 24 22" fill="currentColor"/></svg>';
+load("team.json", $("teamList"), m => `
+  <article class="tile${m.sample ? " sample" : ""}">
+    <div class="tph">${safeSrc(m.photo) ? `<img src="${esc(m.photo)}" alt="Photo of ${esc(m.name)}" loading="lazy">` : `<div class="tnone">${teamHex}<span>${esc(m.sample ? "Photo to be added" : initials(m.name))}</span></div>`}</div>
+    <div class="tcap">
+      <h3>${esc(m.name)}</h3>
+      <p class="ttl">${esc(m.title || m.role)}</p>
+    </div>
+  </article>`, "Team profiles will be added soon.");
+
+load("jobs.json", $("jobList"), j => `
+  <article class="job">
+    <div><h3>${esc(j.title)}</h3><p class="by">${[j.location, j.type, j.experience].filter(Boolean).map(esc).join(" · ")}</p>${j.summary ? `<p>${esc(j.summary)}</p>` : ""}</div>
+    <a class="btn pri" href="#enquiry">Apply</a>
+  </article>`, "There are no openings listed right now. You can still send us your details through the contact form and we'll keep them on file.");
+
+
+// ---- Brands we are associated with (brands.json) -----------------------
+const brandEl = $("brandList");
+if (brandEl) {
+  const tile = b => {
+    const inner = safeSrc(b.logo) ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy">` : `<span class="bn">${esc(b.name)}</span>`;
+    return /^https:\/\//.test(b.link || "")
+      ? `<a class="brand-t" href="${esc(b.link)}" target="_blank" rel="noopener" title="${esc(b.name)}">${inner}</a>`
+      : `<div class="brand-t" title="${esc(b.name)}">${inner}</div>`;
+  };
+  fetch("brands.json", { cache: "no-cache" }).then(r => r.json()).then(list => {
+    const rows = listOf(list).filter(b => b && b.name);
+    if (!rows.length) { brandEl.innerHTML = '<p class="aempty wrap">Partner brands will be listed here soon.</p>'; return; }
+    const set = rows.map(tile).join("");
+    // Two copies make a seamless loop; the second is hidden from screen readers.
+    brandEl.innerHTML = `<div class="mtrack" style="--n:${rows.length}"><div class="mset">${set}</div><div class="mset" aria-hidden="true">${set.replace(/<a /g, '<a tabindex="-1" ')}</div></div>`;
+  }).catch(() => { brandEl.innerHTML = '<p class="aempty wrap">Partner brands will be listed here soon.</p>'; });
+}
+
+// ---- Property Light videos (videos.json) --------------------------------
+const ytId = id => /^[\w-]{11}$/.test(id || "") ? id : "";
+const vidEl = $("videoList");
+if ($("ytChannel") && /^https:\/\/(www\.)?youtube\.com\//.test(YOUTUBE_CHANNEL)) $("ytChannel").href = YOUTUBE_CHANNEL;
+load("videos.json", vidEl, (v, i) => {
+  const id = ytId(v.id);
+  return `<button type="button" class="vcard${id ? "" : " sample"}" data-id="${id}" data-t="${esc(v.title)}"${id ? "" : " aria-disabled=\"true\""}>
+    <span class="vth">${id ? `<img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : `<span class="vph">Video coming soon</span>`}<span class="vplay" aria-hidden="true"></span></span>
+    <span class="vt">${esc(v.title)}</span>
+  </button>`;
+}, "Videos will be added soon.");
+if (vidEl) {
+  const vb = document.createElement("dialog");
+  vb.className = "lb vlb";
+  vb.innerHTML = '<button type="button" class="lbx" aria-label="Close video">×</button><div class="vframe"></div>';
+  document.body.appendChild(vb);
+  const shut = () => { vb.querySelector(".vframe").innerHTML = ""; };
+  vb.addEventListener("close", shut);
+  vb.querySelector(".lbx").addEventListener("click", () => vb.close());
+  vb.addEventListener("click", e => { if (e.target === vb) vb.close(); });
+  vidEl.addEventListener("click", e => {
+    const c = e.target.closest(".vcard"); if (!c || !ytId(c.dataset.id)) return;
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${ytId(c.dataset.id)}?autoplay=1&rel=0`;
+    f.title = c.dataset.t || "Property Light video";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    vb.querySelector(".vframe").replaceChildren(f);
+    try { vb.showModal(); } catch { vb.setAttribute("open", ""); }
+  });
+}
+
+// ---- Section enquiry buttons (service pages) ----------------------------
+document.addEventListener("click", e => {
+  const b = e.target.closest("a[data-msg]"), f = $("enquiry");
+  if (!b || !f) return;
+  e.preventDefault();
+  const msg = $("message");
+  if (msg && (!msg.value.trim() || msg.dataset.auto === "1")) { msg.value = b.dataset.msg; msg.dataset.auto = "1"; }
+  if (f.dataset.topic && $("topic")) $("topic").value = f.dataset.topic;
+  const reduceM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.__lenis && !reduceM) window.__lenis.scrollTo(f, { offset: -90 });
+  else f.scrollIntoView({ behavior: reduceM ? "auto" : "smooth", block: "center" });
+  setTimeout(() => $("name")?.focus({ preventScroll: true }), reduceM ? 0 : 600);
+  f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash");
+});
+$("message")?.addEventListener("input", e => { e.target.dataset.auto = "0"; });
+
+// ---- Home: floating WhatsApp button ------------------------------------
+const WHATSAPP = "918838313233";
+if (page === "home") {
+  const wa = document.createElement("a");
+  wa.className = "wa";
+  wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hello Pragathi Proptech, I would like to know more about your property services.")}`;
+  wa.target = "_blank"; wa.rel = "noopener";
+  wa.setAttribute("aria-label", "Chat with us on WhatsApp");
+  wa.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3.2 29l6.9-1.8c1.9 1 4 1.6 6 1.6 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.5 0-5.8 4.7-10.5 10.6-10.5 5.8 0 10.5 4.7 10.5 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.7-2.2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg><span>Chat with us</span>';
+  document.body.appendChild(wa);
+}
+// ---- Enquiry form (Contact Us) -----------------------------------------
+const form = $("enquiry");
+if (form) {
+  const status = $("status"), send = $("send"), topic = $("topic");
+  const preview = !!window.claude || location.protocol === "file:";
+  const say = (msg, cls) => { status.textContent = msg; status.className = cls || ""; };
+  const pick = () => {
+    const want = { advisory: "Property Advisory", management: "Property Management", careers: "Careers", resale: "Resale and Rental", construction: "Construction, Interiors and Repairs", legal: "Legal Verification", loans: "Financial Advisory" }[location.hash.slice(1)];
+    if (want) topic.value = want;
+  };
+  if (form.dataset.topic) topic.value = form.dataset.topic;
+  pick(); addEventListener("hashchange", pick);
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if ($("company_website").value) return; // spam trap
+    const bad = [...form.querySelectorAll("[required]")].find(el => el.type === "checkbox" ? !el.checked : !el.value.trim() || !el.checkValidity());
+    if (bad) { say(bad.type === "checkbox" ? "Please tick the consent box." : `Please check "${bad.labels?.[0]?.textContent || bad.name}".`, "err"); bad.focus(); return; }
+
+    if (preview) { say("This is a preview, so nothing was sent. Enquiries are collected once the site is live.", "err"); return; }
+
+    const data = new URLSearchParams(new FormData(form));
+    send.disabled = true; say("Sending…");
+    try {
+      if (ENQUIRY_ENDPOINT) {
+        await fetch(ENQUIRY_ENDPOINT, { method: "POST", mode: "no-cors", body: data });
+      } else {
+        const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() });
+        if (!r.ok) throw new Error(r.status);
+      }
+      form.reset();
+      if (form.dataset.topic) topic.value = form.dataset.topic;
+      say("Thank you. Your enquiry has been received and our team will be in touch soon.", "ok");
+    } catch {
+      say("Sorry, your enquiry could not be sent. Please try again in a moment.", "err");
+    } finally { send.disabled = false; }
+  });
+}
+}

@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "year": 2026,
+      "title": "Award name goes here",
+      "by": "Awarding body or event",
+      "caption": "Caption for the photo: what the award recognises, where and when it was presented.",
+      "photo": "",
+      "sample": true
+    },
+    {
+      "year": 2025,
+      "title": "Second award name goes here",
+      "by": "Awarding body or event",
+      "caption": "Caption for the photo: what the award recognises, where and when it was presented.",
+      "photo": "",
+      "sample": true
+    },
+    {
+      "year": 2024,
+      "title": "Third award name goes here",
+      "by": "Awarding body or event",
+      "caption": "Caption for the photo: what the award recognises, where and when it was presented.",
+      "photo": "",
+      "sample": true
+    }
+  ]
+}

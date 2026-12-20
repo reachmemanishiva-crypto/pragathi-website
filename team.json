@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "name": "Manikandan Shivakumar",
+      "title": "Founder and Managing Director",
+      "photo": ""
+    },
+    {
+      "name": "Team member name",
+      "title": "Investment Advisor",
+      "photo": "",
+      "sample": true
+    },
+    {
+      "name": "Team member name",
+      "title": "Property Advisor",
+      "photo": "",
+      "sample": true
+    },
+    {
+      "name": "Team member name",
+      "title": "Legal Advisor",
+      "photo": "",
+      "sample": true
+    }
+  ]
+}

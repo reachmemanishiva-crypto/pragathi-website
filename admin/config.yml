@@ -1,0 +1,98 @@
+# Admin panel for the Pragathi Proptech website (Decap CMS).
+# Open https://YOUR-SITE/admin/ and log in. Every save updates the site in about a minute.
+backend:
+  name: git-gateway
+  branch: main
+
+site_url: https://www.pragathiproptech.com
+logo_url: /img/logo.png
+media_folder: img/uploads
+public_folder: img/uploads
+locale: en
+
+collections:
+  - name: content
+    label: Website content
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Banners and channel link
+        file: site.json
+        fields:
+          - { name: home_banner, label: "Home page banner image", widget: image, required: false, hint: "Wide photo, at least 1920 x 1080. The animated hexagons play over it." }
+          - { name: page_banner, label: "Inner pages banner image", widget: image, required: false, hint: "Used behind the title banner on About, Services, Careers and Contact." }
+          - { name: youtube_channel, label: "Property Light YouTube channel link", widget: string, required: false, hint: "For example https://www.youtube.com/@yourchannel" }
+
+      - name: awards
+        label: Awards
+        file: awards.json
+        fields:
+          - name: items
+            label: Awards
+            label_singular: Award
+            widget: list
+            summary: "{{year}} · {{title}}"
+            fields:
+              - { name: year, label: Year, widget: string }
+              - { name: title, label: "Award name", widget: string }
+              - { name: by, label: "Awarded by (body or event)", widget: string, required: false }
+              - { name: caption, label: "Photo caption", widget: text, required: false }
+              - { name: photo, label: Photo, widget: image, required: false, hint: "Landscape photo, about 1600 x 1200." }
+
+      - name: brands
+        label: Brands we are associated with
+        file: brands.json
+        fields:
+          - name: items
+            label: Brands
+            label_singular: Brand
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: "Brand name", widget: string }
+              - { name: logo, label: Logo, widget: image, required: false, hint: "Transparent PNG or SVG works best. Leave empty to show the name as text." }
+              - { name: link, label: "Website link (optional)", widget: string, required: false }
+
+      - name: team
+        label: Team
+        file: team.json
+        fields:
+          - name: items
+            label: Team members
+            label_singular: Team member
+            widget: list
+            summary: "{{name}} · {{title}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: title, label: "Title (for example Property Advisor)", widget: string }
+              - { name: photo, label: Photo, widget: image, required: false, hint: "Portrait photo, 4:5, about 800 x 1000." }
+
+      - name: videos
+        label: Property Light videos
+        file: videos.json
+        fields:
+          - name: items
+            label: Videos
+            label_singular: Video
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: id, label: "YouTube video ID", widget: string, hint: "The 11 characters after watch?v= in the video link, or after youtu.be/" }
+
+      - name: jobs
+        label: Job openings
+        file: jobs.json
+        fields:
+          - name: items
+            label: Openings
+            label_singular: Opening
+            widget: list
+            required: false
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: "Job title", widget: string }
+              - { name: location, label: Location, widget: string, required: false }
+              - { name: type, label: "Type (for example Full time)", widget: string, required: false }
+              - { name: experience, label: Experience, widget: string, required: false }
+              - { name: summary, label: "Short description", widget: text, required: false }

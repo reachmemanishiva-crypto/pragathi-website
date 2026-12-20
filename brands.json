@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "name": "SBI",
+      "logo": "",
+      "link": "",
+      "sample": true
+    },
+    {
+      "name": "HDFC",
+      "logo": "",
+      "link": "",
+      "sample": true
+    },
+    {
+      "name": "ICICI",
+      "logo": "",
+      "link": "",
+      "sample": true
+    },
+    {
+      "name": "Axis Bank",
+      "logo": "",
+      "link": "",
+      "sample": true
+    },
+    {
+      "name": "LIC HFL",
+      "logo": "",
+      "link": "",
+      "sample": true
+    }
+  ]
+}
