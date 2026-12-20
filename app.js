@@ -3,7 +3,7 @@
 // Paste your Google Apps Script web app URL (ends in /exec) between the quotes
 // to send every enquiry to your Google Sheet. See README.md.
 // Left empty, the form falls back to Netlify Forms (only works on Netlify).
-const ENQUIRY_ENDPOINT = "";
+const ENQUIRY_ENDPOINT = "https://script.google.com/macros/s/AKfycbzn9YkDUMSoBCjSfPfbI_kUKtiP-2oeJ3RJOzo5Y6o4V_l9PLF5QqR64hChSr30LTl7GQ/exec";
 
 // Home banner wallpaper. Leave empty for the animated hexagon wallpaper, or put
 // your own image in the img folder and write its path, e.g. "img/hero-wallpaper.jpg".
