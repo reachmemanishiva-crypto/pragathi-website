@@ -722,3 +722,22 @@ form.lux.flash{animation:luxFlash 1.2s var(--ease)}
 @media(prefers-color-scheme:dark){.plh img{background:#fff;padding:10px 16px;border-radius:14px}}
 @media(max-width:760px){.plh img{width:min(260px,85%)}}
 .phero.has-wall{background-image:linear-gradient(90deg,#16191cf0 0%,#16191cc7 50%,#16191c99 100%),var(--wall);background-size:cover;background-position:center}
+
+/* What our clients say */
+.reviews{background:linear-gradient(180deg,var(--bg),light-dark(#f4f7f6,#16191c))}
+.rhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
+.rbtns{display:flex;flex-wrap:wrap;gap:12px}
+.gbtn{gap:10px;background:var(--bg);color:var(--ink);border-color:var(--line);box-shadow:0 10px 24px -14px light-dark(#14161c55,#000c)}
+.gbtn::before{content:"";width:20px;height:20px;background:conic-gradient(from -45deg,#ea4335 0 25%,#4285f4 0 50%,#34a853 0 75%,#fbbc05 0);border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 4.5px,#000 5px);mask:radial-gradient(circle,transparent 4.5px,#000 5px)}
+.gbtn:hover{transform:translateY(-2px);border-color:#d4a62a}
+.ghost2{gap:8px;color:var(--acc-ink,var(--acc));border-color:var(--acc);background:transparent}
+.ghost2::before{content:"★";color:#d4a62a;font-size:18px}
+.ghost2:hover{background:var(--acc);color:#fff}
+.rwidget{margin-top:28px}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.tcard{margin:0;padding:24px;border-radius:16px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 30px -18px light-dark(#14161c44,#000c);position:relative}
+.tcard::after{content:"\201D";position:absolute;right:18px;top:4px;font:800 72px/1 "Sofia Sans Condensed",sans-serif;color:#d4a62a33}
+.stars{color:#d4a62a;letter-spacing:2px;font-size:18px}.stars span{color:var(--line)}
+.tcard blockquote{margin:10px 0 14px;color:var(--ink);line-height:1.6}
+.tcard figcaption{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.rbtns .btn{flex:1 1 100%;justify-content:center}}

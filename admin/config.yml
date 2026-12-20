@@ -22,6 +22,9 @@ collections:
           - { name: home_banner, label: "Home page banner image", widget: image, required: false, hint: "Wide photo, at least 1920 x 1080. The animated hexagons play over it." }
           - { name: page_banner, label: "Inner pages banner image", widget: image, required: false, hint: "Used behind the title banner on About, Services, Careers and Contact." }
           - { name: youtube_channel, label: "Property Light YouTube channel link", widget: string, required: false, hint: "For example https://www.youtube.com/@yourchannel" }
+          - { name: google_reviews_url, label: "Google reviews link", widget: string, required: false, hint: "Your Google Maps business link (opens when visitors click Read our Google reviews)." }
+          - { name: google_write_review_url, label: "Google 'write a review' link", widget: string, required: false, hint: "From Google Business Profile > Ask for reviews > copy link. Empty = uses the reviews link." }
+          - { name: reviews_widget, label: "Live Google reviews widget code", widget: text, required: false, hint: "Paste the embed code from Trustindex or Elfsight here. Leave empty to hide." }
 
       - name: awards
         label: Awards
@@ -52,6 +55,22 @@ collections:
               - { name: name, label: "Brand name", widget: string }
               - { name: logo, label: Logo, widget: image, required: false, hint: "Transparent PNG or SVG works best. Leave empty to show the name as text." }
               - { name: link, label: "Website link (optional)", widget: string, required: false }
+
+      - name: testimonials
+        label: Client testimonials
+        file: testimonials.json
+        fields:
+          - name: items
+            label: Testimonials
+            label_singular: Testimonial
+            widget: list
+            required: false
+            summary: "{{name}} · {{rating}} stars"
+            fields:
+              - { name: name, label: "Client name (first name is fine)", widget: string }
+              - { name: rating, label: "Stars (1 to 5)", widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { name: text, label: "What they said", widget: text }
+              - { name: source, label: "Source (for example Google review)", widget: string, required: false, default: "Google review" }
 
       - name: team
         label: Team

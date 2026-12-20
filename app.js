@@ -141,6 +141,15 @@ fetch("site.json", { cache: "no-cache" }).then(r => r.json()).then(cfg => {
   const set = (el, u) => { u = wallUrl(u); if (el && safeWall(u)) { el.style.setProperty("--wall", `url("${u}")`); el.classList.add("has-wall"); } };
   set(document.querySelector(".hero"), cfg.home_banner);
   set(document.querySelector(".phero"), cfg.page_banner);
+  // Google reviews links and optional live-review widget (Trustindex, Elfsight, ...)
+  const gUrl = u => /^https:\/\/([\w-]+\.)*(google\.[a-z.]+|goo\.gl|g\.page)\//.test(u || "");
+  if (gUrl(cfg.google_reviews_url) && $("gReviews")) $("gReviews").href = cfg.google_reviews_url;
+  if ($("gWrite")) { if (gUrl(cfg.google_write_review_url)) $("gWrite").href = cfg.google_write_review_url; }
+  const rw = $("reviewWidget");
+  if (rw && typeof cfg.reviews_widget === "string" && cfg.reviews_widget.trim()) {
+    rw.hidden = false;
+    rw.append(document.createRange().createContextualFragment(cfg.reviews_widget)); // scripts in the snippet run
+  }
   const yt = $("ytChannel");
   if (yt && /^https:\/\/(www\.)?youtube\.com\//.test(cfg.youtube_channel || "")) yt.href = cfg.youtube_channel;
 }).catch(() => {});
@@ -306,6 +315,16 @@ if (brandEl) {
     brandEl.innerHTML = `<div class="mtrack" style="--n:${rows.length}"><div class="mset">${set}</div><div class="mset" aria-hidden="true">${set.replace(/<a /g, '<a tabindex="-1" ')}</div></div>`;
   }).catch(() => { brandEl.innerHTML = '<p class="aempty wrap">Partner brands will be listed here soon.</p>'; });
 }
+
+// ---- Testimonials (testimonials.json): only real client reviews -------
+const tEl = $("testimonialList");
+if (tEl) fetch("testimonials.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+  const rows = listOf(d).filter(t => t && t.name && t.text);
+  if (!rows.length) return;
+  const stars = n => { n = Math.max(0, Math.min(5, Math.round(Number(n) || 5))); return `<span class="stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}<span>${"★".repeat(5 - n)}</span></span>`; };
+  tEl.innerHTML = rows.map(t => `<figure class="tcard">${stars(t.rating)}<blockquote>${esc(t.text)}</blockquote><figcaption><strong>${esc(t.name)}</strong>${t.source ? ` · ${esc(t.source)}` : ""}</figcaption></figure>`).join("");
+  tEl.hidden = false; reveal(tEl);
+}).catch(() => {});
 
 // ---- Property Light videos (videos.json) --------------------------------
 const ytId = id => /^[\w-]{11}$/.test(id || "") ? id : "";
