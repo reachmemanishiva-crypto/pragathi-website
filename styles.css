@@ -780,3 +780,51 @@ form.lux.flash{animation:luxFlash 1.2s var(--ease)}
   .phero.withform{padding-bottom:24px}
   footer.band{padding-block:24px}
 }
+
+/* ---- tighter inner spacing (Dec 21) ---- */
+.band{padding-block:clamp(32px,3.6vw,52px)}
+footer.band{padding-block:24px}
+footer .copy{padding-top:12px}
+/* gap between a section heading/intro and its content */
+.services h2,.awards h2,.contact h2,.how h2{margin-bottom:8px}
+.lede{margin-top:8px}
+.grid,.steps,.vids,.marq,.tiles,.alist,.two,.split,.jlist,.details,.faq,.mv,.founder{margin-top:22px}
+.founder.solo{margin-top:24px}
+.vh{margin-top:24px}
+.vcta{margin-top:20px}
+.callout{margin-top:18px}
+/* home hero */
+.hero{padding-top:clamp(24px,3.5vw,48px)}
+.hero h1{margin-bottom:14px}
+.hero .lede{margin-bottom:22px}
+.hero .copy{padding-bottom:clamp(28px,4vw,56px)}
+.hero-photo{margin-bottom:clamp(28px,4vw,56px)}
+/* page banners */
+.crow{margin-bottom:clamp(16px,2.4vw,28px)}
+.phero .lede{margin-top:12px}
+/* cards and lists */
+.big{padding:clamp(20px,2.4vw,28px);gap:10px}
+.steps li{padding-top:14px}
+.mv article{padding:22px}
+.fmsg{padding:clamp(20px,2.4vw,28px)}
+.faq summary{padding-block:14px}
+.faq{gap:10px}
+.checks li{padding-block:12px}
+.acard figcaption{padding:16px 18px 18px}
+.tcap{padding:14px 16px 16px}
+.job{padding:16px 20px}
+.award{padding:16px 0}
+@media(max-width:760px){
+  .band{padding-block:24px}
+  footer.band{padding-block:20px}
+  .grid,.steps,.vids,.marq,.tiles,.alist,.two,.split,.jlist,.details,.faq,.mv,.founder{margin-top:16px}
+  .split{gap:18px}
+  .hero{padding-top:20px}
+  .hero .lede{margin-bottom:18px}
+  .hero .copy{padding-bottom:24px}
+  .hero-photo{margin-bottom:24px}
+  .crow{margin-bottom:12px}
+  .phero.withform{padding-bottom:20px}
+  .mv article,.fmsg,.big{padding:18px}
+  .tcap{padding:10px 12px 12px}
+}
