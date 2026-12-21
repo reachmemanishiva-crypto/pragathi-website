@@ -40,7 +40,7 @@ const listOf = d => Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.item
 const safeWall = u => /^[\w\-./]+\.(jpe?g|png|webp)$/i.test(u || "");
 
 // ---- Header and footer --------------------------------------------------
-const logo = '<img src="img/logo-dark.png" alt="Pragathi" width="144" height="30">';
+const logo = '<img src="img/logo-dark.png" alt="Pragathi Proptech" width="144" height="30">';
 const cur = k => k === page ? ' aria-current="page"' : "";
 const item = ([k, label, href, sub]) => sub
   ? `<li class="dd${sub.some(s => s[0] === page) ? " on" : ""}"><button type="button" class="ddb" aria-expanded="false" aria-controls="sub-${k}">${label}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><ul class="sub" id="sub-${k}">${sub.map(s => `<li><a href="${s[2]}"${cur(s[0])}>${s[1]}</a></li>`).join("")}</ul></li>`

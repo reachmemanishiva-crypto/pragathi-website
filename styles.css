@@ -515,6 +515,7 @@ form.lux #status{margin:-4px 0 0}
 .details div:has(a[href^="tel:"]) dt::before{--m:var(--i-phone)}
 .details div:has(a[href^="mailto:"]) dt::before{--m:var(--i-mail)}
 .details div:has(.tbd) dt::before{--m:var(--i-clock)}
+.details div.areas dt::before{--m:var(--i-compass)}
 /* about facts */
 .facts dt{display:flex;align-items:center;gap:8px}
 .facts dt::before{color:var(--gold)}
