@@ -829,3 +829,8 @@ footer .copy{padding-top:12px}
   .mv article,.fmsg,.big{padding:18px}
   .tcap{padding:10px 12px 12px}
 }
+
+/* home hero without a side photo: text over the banner photo, full width */
+.hero .wrap:not(:has(.hero-photo)){grid-template-columns:minmax(0,1fr)}
+.hero .wrap:not(:has(.hero-photo)) .copy{max-width:760px;padding-block:clamp(40px,7vw,110px)}
+@media(max-width:820px){.hero .wrap:not(:has(.hero-photo)) .copy{padding-block:12px 40px}}
