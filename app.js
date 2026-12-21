@@ -125,7 +125,7 @@ if (!reduce && window.Lenis) {
     requestAnimationFrame(raf);
   } catch { /* native scrolling stays */ }
 }
-const para = reduce ? [] : [[".hero .hero-photo", 0.06], [".hero .copy", 0.05], [".phero svg", 0.1]]
+const para = reduce ? [] : [[".hero .copy", 0.05], [".phero svg", 0.1]]
   .map(([sel, k]) => [document.querySelector(sel), k]).filter(p => p[0]);
 if (para.length) {
   let pt = false;
