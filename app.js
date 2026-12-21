@@ -125,7 +125,7 @@ if (!reduce && window.Lenis) {
     requestAnimationFrame(raf);
   } catch { /* native scrolling stays */ }
 }
-const para = reduce ? [] : [[".hero .city", 0.12], [".hero .copy", 0.05], [".phero svg", 0.1]]
+const para = reduce ? [] : [[".hero .hero-photo", 0.06], [".hero .copy", 0.05], [".phero svg", 0.1]]
   .map(([sel, k]) => [document.querySelector(sel), k]).filter(p => p[0]);
 if (para.length) {
   let pt = false;
@@ -140,7 +140,8 @@ const wallUrl = u => String(u || "").replace(/^\//, "");
 fetch("site.json", { cache: "no-cache" }).then(r => r.json()).then(cfg => {
   const set = (el, u) => { u = wallUrl(u); if (el && safeWall(u)) { el.style.setProperty("--wall", `url("${u}")`); el.classList.add("has-wall"); } };
   set(document.querySelector(".hero"), cfg.home_banner);
-  set(document.querySelector(".phero"), cfg.page_banner);
+  const ph = document.querySelector(".phero");
+  if (ph && !ph.style.getPropertyValue("--wall")) set(ph, cfg.page_banner); // pages with their own photo keep it
   // Google reviews links and optional live-review widget (Trustindex, Elfsight, ...)
   const gUrl = u => /^https:\/\/([\w-]+\.)*(google\.[a-z.]+|goo\.gl|g\.page)\//.test(u || "");
   if (gUrl(cfg.google_reviews_url) && $("gReviews")) $("gReviews").href = cfg.google_reviews_url;
