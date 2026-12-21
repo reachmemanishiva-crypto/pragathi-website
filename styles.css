@@ -765,3 +765,18 @@ form.lux.flash{animation:luxFlash 1.2s var(--ease)}
   .pstack{gap:16px}
 }
 @media(prefers-reduced-motion:reduce){.svc .ph,.big .ph{transition:none}}
+
+/* ---- tighter section rhythm (Dec 21) ---- */
+.band{padding-block:clamp(36px,4.2vw,60px)}
+.phero.withform{padding-block:clamp(32px,4vw,52px)}
+/* back-to-back sections on the same background read as one gap, not two */
+.services.band+.services.band,
+.brands.band+.reviews.band,
+.band:not(.hero,.phero,.services,.awards,.ctaband,.nri,.light,.reviews)+.band:not(.hero,.phero,.services,.awards,.ctaband,.nri,.light,.reviews,footer){padding-top:0}
+.founder.solo{margin-top:28px}
+.vh{margin-top:32px}
+@media(max-width:760px){
+  .band{padding-block:28px}
+  .phero.withform{padding-bottom:24px}
+  footer.band{padding-block:24px}
+}
