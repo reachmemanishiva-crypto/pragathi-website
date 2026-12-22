@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pragathi Proptech · Admin</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<script>window.CMS_MANUAL_INIT = true;</script>
+</head>
+<body>
+<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script>
+// Sign-in runs on this same address (cloudflare/worker.js), whichever domain that is.
+CMS.init({ config: { backend: { base_url: location.origin } } });
+</script>
+</body>
+</html>
