@@ -1,0 +1,18 @@
+{
+  // Cloudflare Workers hosting (free plan). See cloudflare/README.md.
+  "name": "pragathi-website",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "build": { "command": "node cloudflare/build.mjs" },
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    // Serve /about.html as it is, matching the canonicals, sitemap and menu links.
+    // Anything that isn't a file goes to cloudflare/worker.js.
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  // The admin sign-in values are set in the Cloudflare dashboard; deploys must not remove them.
+  "keep_vars": true
+}

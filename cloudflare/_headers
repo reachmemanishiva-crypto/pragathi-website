@@ -1,0 +1,6 @@
+/admin/*
+  X-Robots-Tag: noindex
+
+# Keep the test address out of search results; only the real domain should be listed.
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
