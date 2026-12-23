@@ -2,10 +2,16 @@
   "items": [
     {
       "year": 2026,
-      "title": "Emerging Partner - Urbanrise",
+      "title": "Emerging Champion - Urbanrise",
       "by": "Urbanrise Channel Partner Meet",
       "caption": "",
       "photo": "img/uploads/190959.jpg"
+    },
+    {
+      "year": "2026",
+      "title": "Emerging Partner - Radiance",
+      "photo": "img/uploads/1784959522263.jpg",
+      "by": "Radiance Channel Partner Meet"
     }
   ]
 }
