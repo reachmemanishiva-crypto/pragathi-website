@@ -68,7 +68,7 @@ If you later edit the script, use **Deploy → Manage deployments → Edit → N
 
 1. Put the award photo in `img/awards/`, for example `img/awards/2027-best-proptech.jpg`.
    Any shape works, because the whole photo is always shown. Landscape looks largest. JPG or WebP, ideally under 500 KB.
-2. Open `awards.json` and add one block. The newest year shows first and gets the large featured card.
+2. Open `awards.json` and add one block. Awards show one at a time in a slider, newest year first.
 
 ```json
 {
