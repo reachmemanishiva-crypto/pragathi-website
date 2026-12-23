@@ -40,7 +40,7 @@ collections:
               - { name: title, label: "Award name", widget: string }
               - { name: by, label: "Awarded by (body or event)", widget: string, required: false }
               - { name: caption, label: "Photo caption", widget: text, required: false }
-              - { name: photo, label: Photo, widget: image, required: false, hint: "Landscape photo, about 1600 x 1200." }
+              - { name: photo, label: Photo, widget: image, required: false, hint: "Any shape works; the whole photo is shown. About 1600 pixels wide is ideal." }
 
       - name: brands
         label: Brands we are associated with

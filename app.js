@@ -241,19 +241,21 @@ const laurel = `<svg class="laurel" viewBox="0 0 200 160" aria-hidden="true"><de
   </g></svg>`;
 const awardPic = a => safeSrc(a.photo)
   ? `<img src="${esc(a.photo)}" alt="${esc(a.title)}" loading="lazy">`
-  : `<div class="aph-ph">${laurel}<span>Award photo</span></div>`;
+  : `<div class="aph-ph">${laurel}</div>`;
+// The same photo, blurred, fills the space beside a portrait or very wide picture.
+const awardBg = a => safeSrc(a.photo) ? `<img class="aph-bg" src="${esc(a.photo)}" alt="" aria-hidden="true" loading="lazy">` : "";
 const awardEl = $("awardList");
 let awardRows = [];
 load("awards.json", awardEl, (a, i) => `
   <figure class="acard${i === 0 ? " feat" : ""}" tabindex="0" role="button" aria-label="View ${esc(a.title)}" data-i="${i}">
-    <div class="aph">${awardPic(a)}<span class="ayr">${esc(a.year)}</span></div>
+    <div class="aph">${awardBg(a)}${awardPic(a)}</div>
     <figcaption>
+      <span class="ayr">${esc(a.year)}</span>
       <h3>${esc(a.title)}</h3>
-      <p class="by">${esc(a.by)}</p>
+      ${a.by ? `<p class="by">${esc(a.by)}</p>` : ""}
       ${a.caption || a.note ? `<p class="cap">${esc(a.caption || a.note)}</p>` : ""}
-      ${a.sample ? '<span class="tag">Sample, replace</span>' : ""}
     </figcaption>
-  </figure>`, "Our awards will be listed here soon.", Number(awardEl?.dataset.limit) || 0, rows => { awardRows = rows; });
+  </figure>`, "Our awards will be listed here soon.", Number(awardEl?.dataset.limit) || 0, rows => { awardRows = rows; awardEl.dataset.n = rows.length; });
 
 if (awardEl) {
   const lb = document.createElement("dialog");
