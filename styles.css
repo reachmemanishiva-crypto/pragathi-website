@@ -950,6 +950,90 @@ footer .copy{padding-top:12px}
 .plt{color:#e4ecec}
 .plthumb.on .plt{color:#ffe3a0}
 
+/* ---- floating reels in the Home banner (remove with #heroVideos in index.html) ----
+   Three phones: the front one plays, one leans out on each side, the fourth waits behind.
+   A 9:16 reel leaves a strip above and below it on a real phone screen; the camera pill, title
+   and sound button sit in those strips, so nothing ever covers the YouTube player. */
+@property --hva{syntax:"<length>";inherits:true;initial-value:0px}
+.hv{display:none}
+.hvon .hv{display:block;position:relative;container-type:inline-size;align-self:center;width:100%;--px:0;--py:0}
+.hero.hvon>.wrap.wrap{align-items:center}
+.hvs{position:relative;--lw:248px;--pad:8px;--st:30px;--sb:50px;--lx:calc(50cqw - var(--lw)/2);--ly:4px;--vh:calc((var(--lw) - 2*var(--pad))*16/9);--lh:calc(var(--vh) + var(--st) + var(--sb) + 2*var(--pad));--fan:clamp(100px,24cqw,128px);height:calc(var(--lh) + 10px);opacity:0}
+.on .hvs{opacity:1;transition:opacity .8s}
+.hvs::before{content:"";position:absolute;inset:4% -4%;background:radial-gradient(closest-side,#17a39966,transparent);pointer-events:none}
+.hvc,.hvt{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hvc{position:absolute;left:var(--lx);top:var(--ly);width:var(--lw);height:var(--lh);transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));translate:calc(var(--px)*var(--k)) calc(var(--py)*var(--k));z-index:var(--z);transition:transform 1.1s cubic-bezier(.6,.05,.2,1),translate .9s ease-out,opacity .7s,visibility .7s,--hva 1s}
+.hvc[data-slot="0"]{--x:0px;--y:0px;--r:0deg;--s:1;--k:8px;--z:4;--hva:0px}
+.hvc[data-slot="1"]{--x:var(--fan);--y:20px;--r:8deg;--s:.86;--k:26px;--z:3;--hva:5px}
+.hvc[data-slot="2"]{--x:calc(-1*var(--fan));--y:12px;--r:-8deg;--s:.86;--k:20px;--z:2;--hva:-5px}
+.hvc[data-slot="3"]{--x:0px;--y:20px;--r:0deg;--s:.8;--k:0px;--z:1;--hva:0px;opacity:0;visibility:hidden}
+.hvi{display:block;position:relative;box-sizing:border-box;height:100%;padding:var(--pad);border-radius:calc(var(--lw)*.165);background:linear-gradient(145deg,#454f55,#171c1f 22%,#0c0f11 70%,#333c41);box-shadow:inset 0 0 0 1px #97a5ab99,inset 0 0 0 3px #0b0e10,0 34px 60px -20px #000d}
+.hvscr{display:block;position:relative;height:100%;border-radius:calc(var(--lw)*.165 - var(--pad));overflow:hidden;background:#0b0e10}
+.hvscr>img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(16px) brightness(.55) saturate(1.2)}
+.hvf{position:absolute;left:0;right:0;top:var(--st);height:var(--vh);overflow:hidden}
+.hvf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hvf img+img{opacity:0}
+.hvscr::before{content:"";position:absolute;z-index:2;left:50%;top:calc(var(--st)*.2);width:34%;height:calc(var(--st)*.62);translate:-50% 0;border-radius:99px;background:#000}
+.hvscr::after{content:"";position:absolute;z-index:3;inset:0;background:#0b0e10;opacity:.38;transition:opacity .6s}
+.hvc:is([data-slot="0"],:hover,:focus-visible) .hvscr::after{opacity:0}
+.hvc:focus-visible .hvi{outline:3px solid #f6dc8a;outline-offset:3px}
+.hvp{position:absolute;z-index:5;background:#0b0e10;left:calc(var(--lx) + var(--pad));top:calc(var(--ly) + var(--pad) + var(--st));width:calc(var(--lw) - 2*var(--pad));height:var(--vh);overflow:hidden;opacity:0;pointer-events:none;translate:calc(var(--px)*8px) calc(var(--py)*8px);transition:opacity .35s,translate .9s ease-out}
+.hvp iframe{display:block;width:100%;height:100%;border:0}
+.live .hvp{opacity:1;transition-duration:.7s,.9s}
+.hvbar{position:absolute;z-index:6;left:calc(var(--lx) + var(--pad));width:calc(var(--lw) - 2*var(--pad));top:calc(var(--ly) + var(--pad) + var(--st) + var(--vh));height:var(--sb);display:flex;align-items:center;padding:0 5px 0 16px;box-sizing:border-box;translate:calc(var(--px)*8px) calc(var(--py)*8px);transition:translate .9s ease-out,opacity .3s}
+.swap .hvbar{opacity:0}
+.hvt{flex:1;min-width:0;height:100%;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:600;color:#fff}
+.hvt span{overflow:hidden;text-overflow:ellipsis}
+.hvt:hover{color:#a6f1ea}
+.hvsnd,.hvhold{flex:none;position:relative;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.hvsnd::before,.hvhold::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#0b0e10b3;box-shadow:inset 0 0 0 1px #ffffff47;transition:background .2s}
+.hvsnd:hover::before,.hvhold:hover::before,.sound .hvsnd::before{background:#0e857e}
+.hvsnd svg{position:relative;width:20px;height:20px}
+.hvsnd .on1,.sound .hvsnd .off1{display:none}
+.sound .hvsnd .on1{display:block}
+.hvhold{position:absolute;z-index:6;left:calc(-1*var(--lx) - var(--pad) - 14px);bottom:-10px} /* bottom left of the fan, clear of the WhatsApp button */
+.hvhold::after{content:"";position:relative;width:12px;height:14px;background:linear-gradient(90deg,#fff 0 4px,transparent 4px 8px,#fff 8px)}
+.held .hvhold::after{width:0;height:0;left:2px;background:none;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff}
+.hvt:focus-visible,.hvsnd:focus-visible,.hvhold:focus-visible{outline:3px solid #f6dc8a;outline-offset:-2px;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){
+  .on .hvs{animation:hvdrift 9s ease-in-out infinite alternate}
+  .on .hvi{animation:hvbob 6.5s ease-in-out infinite alternate}
+  .on .hvc:nth-child(even) .hvi{animation-duration:7.7s;animation-delay:-3s}
+  .on .hvf img{animation:hvzoom 12s linear infinite}
+  .on .hvf img:nth-child(2){animation:hvf2 12s linear infinite}
+  .on .hvf img:nth-child(3){animation:hvf3 12s linear infinite}
+  .on .hvc:nth-child(2) img{animation-delay:-1.4s!important}
+  .on .hvc:nth-child(3) img{animation-delay:-2.8s!important}
+  .on .hvc:nth-child(4) img{animation-delay:-4.2s!important}
+  .still :is(.hvs,.hvi,.hvf img){animation-play-state:paused!important}
+}
+@keyframes hvdrift{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+@keyframes hvbob{from{transform:translateY(calc(-1*var(--hva)))}to{transform:translateY(var(--hva))}}
+@keyframes hvzoom{from{transform:none}to{transform:scale(1.1)}}
+@keyframes hvf2{0%,30%{opacity:0;transform:none}34%,63%{opacity:1}67%,100%{opacity:0;transform:scale(1.08)}}
+@keyframes hvf3{0%,59%{opacity:0;transform:scale(1.08)}63%,95%{opacity:1}100%{opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){.hvc,.hvp,.hvbar{transition:none}}
+@media(min-width:1081px){
+  .hero.hvon>.wrap.wrap{grid-template-columns:minmax(0,1fr) clamp(440px,100% - 715px,540px);gap:clamp(20px,2.4vw,40px)}
+  .on .hvc.hvc[data-slot="0"] .hvf img+img{animation:none;opacity:0}
+}
+@media(max-width:1080px){
+  .hero.hvon>.wrap.wrap{gap:0}
+  .hero.hvon>.wrap.wrap .copy{padding-bottom:20px}
+  .hvon .hv{max-width:520px;margin:0 auto 22px}
+  .hvs{--lw:clamp(118px,36cqw,176px);--pad:5px;--st:15px;--sb:13px;--fan:calc(var(--lw)*.68);--ly:2px;height:calc(var(--lh) + 62px)}
+  .hvc{--k:0px!important}
+  .hvc[data-slot="1"]{--y:10px;--hva:3px}
+  .hvc[data-slot="2"]{--y:6px;--hva:-3px}
+  .hvbar{left:0;right:0;width:auto;max-width:330px;margin:auto;top:auto;bottom:0;height:48px;padding:0 16px 0 2px;border-radius:24px;background:#0b0e10b3;box-shadow:inset 0 0 0 1px #ffffff33}
+  .hvsnd,.hvhold{order:-1;position:relative;left:auto;bottom:auto} /* left, away from the WhatsApp button */
+  .hvhold{order:-2}
+  .hvsnd::before,.hvhold::before{background:none;box-shadow:none}
+  .hvt{padding-left:6px}
+}
+.vlb.tall{width:min(94vw,calc(88svh*9/16))}
+.vlb.tall .vframe,.vlb.tall .vframe iframe{aspect-ratio:9/16;height:auto}
+
 /* Home services: a fan of photo cards (wide screens) or a swipe row (phones) */
 .fan{list-style:none;margin:0;padding:0}
 .fan a{display:block;text-decoration:none;color:inherit;outline:0}
