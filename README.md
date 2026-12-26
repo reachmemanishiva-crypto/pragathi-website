@@ -92,6 +92,7 @@ The Our team section on About Us shows one tile per person, with a photo, name a
 ```
 
 - **Photo:** put a portrait photo (about 800 x 1000 px, 4:5) in `img/team/` and give its path. Leave `"photo": ""` to show the branded placeholder with the person's initials.
+- **Founder's photo:** `founder_photo` at the top of `team.json` (admin: Team > Founder's photo) shows in the Founder's message card, so the founder has no tile in the list.
 - **Title:** any role, for example Investment Advisor, Property Advisor or Legal Advisor.
 - The three blocks marked `"sample": true` are placeholders. Replace them with real people and delete the `"sample": true` line, or delete the whole block.
 

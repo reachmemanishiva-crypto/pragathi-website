@@ -76,6 +76,7 @@ collections:
         label: Team
         file: team.json
         fields:
+          - { name: founder_photo, label: "Founder's photo (shown in the Founder's message card)", widget: image, hint: "Portrait photo, about 800 x 1200. The founder does not need a tile in the list below." }
           - name: items
             label: Team members
             label_singular: Team member
