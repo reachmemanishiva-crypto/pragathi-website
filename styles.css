@@ -958,7 +958,9 @@ footer .copy{padding-top:12px}
 .hv{display:none}
 .hvon .hv{display:block;position:relative;container-type:inline-size;align-self:center;width:100%;--px:0;--py:0}
 .hero.hvon>.wrap.wrap{align-items:center}
-.hvs{position:relative;--lw:248px;--pad:8px;--st:30px;--sb:50px;--lx:calc(50cqw - var(--lw)/2);--ly:4px;--vh:calc((var(--lw) - 2*var(--pad))*16/9);--lh:calc(var(--vh) + var(--st) + var(--sb) + 2*var(--pad));--fan:clamp(100px,24cqw,128px);height:calc(var(--lh) + 10px);opacity:0}
+/* the empty box keeps the reels' space from the start, so nothing below jumps when they appear */
+.hv:empty::before{content:"";display:block}
+.hvs,.hv:empty::before{position:relative;--lw:248px;--pad:8px;--st:30px;--sb:50px;--lx:calc(50cqw - var(--lw)/2);--ly:4px;--vh:calc((var(--lw) - 2*var(--pad))*16/9);--lh:calc(var(--vh) + var(--st) + var(--sb) + 2*var(--pad));--fan:clamp(100px,24cqw,128px);height:calc(var(--lh) + 10px);opacity:0}
 .on .hvs{opacity:1;transition:opacity .8s}
 .hvs::before{content:"";position:absolute;inset:4% -4%;background:radial-gradient(closest-side,#17a39966,transparent);pointer-events:none}
 .hvc,.hvt{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1021,7 +1023,7 @@ footer .copy{padding-top:12px}
   .hero.hvon>.wrap.wrap{gap:0}
   .hero.hvon>.wrap.wrap .copy{padding-bottom:20px}
   .hvon .hv{max-width:520px;margin:0 auto 22px}
-  .hvs{--lw:clamp(118px,36cqw,176px);--pad:5px;--st:15px;--sb:13px;--fan:calc(var(--lw)*.68);--ly:2px;height:calc(var(--lh) + 62px)}
+  .hvs,.hv:empty::before{--lw:clamp(118px,36cqw,176px);--pad:5px;--st:15px;--sb:13px;--fan:calc(var(--lw)*.68);--ly:2px;height:calc(var(--lh) + 62px)}
   .hvc{--k:0px!important}
   .hvc[data-slot="1"]{--y:10px;--hva:3px}
   .hvc[data-slot="2"]{--y:6px;--hva:-3px}
