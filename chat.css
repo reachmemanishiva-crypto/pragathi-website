@@ -1,6 +1,8 @@
 /* Chat assistant (chat.js): button and window at the bottom left, in the teal, grey and black glass look. */
 .cbtn{position:fixed;z-index:50;left:max(18px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;height:60px;padding:0 20px 0 17px;border:1px solid #ffffff66;border-radius:30px;background:linear-gradient(135deg,#0e857e,#084f4b);color:#fff;font:600 16px "Instrument Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 30px #000a,inset 0 1px 0 #ffffff59}
 .cbtn svg{flex:none;width:28px;height:28px}
+/* the label shows where the side margin has room for it, and otherwise on hover, so it never covers the text beside it */
+@media(min-width:761px) and (max-width:1579px){.cbtn:not(:hover,:focus-visible){gap:0;padding:0 15px}.cbtn:not(:hover,:focus-visible) span{width:0;overflow:hidden;white-space:nowrap}}
 .cbtn:hover{background:linear-gradient(135deg,#0f7f78,#0a5d58)}
 .chaton .cbtn{visibility:hidden}
 .chat{position:fixed;z-index:60;left:max(18px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;width:390px;height:min(620px,calc(100dvh - 100px));border:1px solid var(--gb,#ffffff47);border-radius:22px;overflow:hidden;color:#fff;background:linear-gradient(170deg,#0c3f3df2,#161c1ff2 45%,#0b0e10f2);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 30px 70px -10px #000d,inset 0 1px 0 #ffffff59;font-size:15px;line-height:1.5}
