@@ -505,6 +505,7 @@ const heroVideos = (box, rows) => {
         events: {
           onReady: () => { ready = true; player.mute(); player.getIframe().tabIndex = -1; if (player.getVideoData?.().video_id !== rows[at].id) cue(); },
           onStateChange: e => {
+            if (e.data === 1) player.unloadModule?.("captions");   // muted players may switch captions on, over the picture
             if (e.data === 0) { n > 1 ? next() : cue(); }           // reached the end
             if (e.data === 1 && player.getDuration() < HERO_CLIP_START + 5 && player.getCurrentTime() > 5) player.seekTo(0);
           },
