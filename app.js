@@ -117,6 +117,61 @@ const reveal = root => {
 };
 reveal(document);
 
+// ---- Home services: a fan of cards on wide screens, a swipe row on phones --
+const fanEl = document.getElementById("fan");
+if (fanEl) {
+  const cards = [...fanEl.children], info = document.getElementById("fanInfo");
+  const wide = matchMedia("(min-width: 960px)");
+  // One line of details per card, stacked in the same spot so nothing jumps.
+  const lines = cards.map(li => {
+    const link = li.querySelector("a"), title = li.querySelector("h3").textContent;
+    const line = document.createElement("div");
+    line.className = "fline";
+    line.append(li.querySelector("svg").cloneNode(true));
+    const text = document.createElement("p"), name = document.createElement("strong");
+    name.textContent = title;
+    text.append(name, " ", li.querySelector("p").textContent);
+    const more = document.createElement("a");
+    more.className = "btn pri"; more.href = link.getAttribute("href");
+    more.textContent = "Explore"; more.setAttribute("aria-label", `Explore ${title}`);
+    line.append(text, more);
+    return line;
+  });
+  const dots = document.createElement("div");
+  dots.className = "fdots"; dots.setAttribute("aria-hidden", "true");
+  dots.append(...cards.map(() => document.createElement("i")));
+  info.append(...lines, dots);
+
+  let on = -1, timer;
+  const show = i => {
+    clearTimeout(timer);
+    if (i === on) return;
+    on = i;
+    [cards, lines, [...dots.children]].forEach(set => set.forEach((el, k) => el.classList.toggle("on", k === i)));
+  };
+  show(0);
+  cards.forEach((li, i) => {
+    // A short pause, so crossing the fan to reach the button doesn't flick through every card.
+    li.addEventListener("pointerenter", e => { if (wide.matches && e.pointerType === "mouse") { clearTimeout(timer); timer = setTimeout(show, 90, i); } });
+    li.addEventListener("pointerleave", () => clearTimeout(timer));
+    li.addEventListener("focusin", () => { if (li.querySelector("a").matches(":focus-visible")) show(i); });
+    // On a wide touch screen the first tap picks the card and the second opens it.
+    li.addEventListener("click", e => { if (wide.matches && e.pointerType === "touch" && i !== on) { e.preventDefault(); show(i); } });
+  });
+  fanEl.addEventListener("scroll", () => {
+    const max = fanEl.scrollWidth - fanEl.clientWidth;
+    if (!wide.matches && max > 0) show(Math.max(0, Math.min(cards.length - 1, Math.round(fanEl.scrollLeft / max * (cards.length - 1)))));
+  }, { passive: true });
+  // The cards start as one stack and fan out when the section comes into view.
+  if (!reduce && "IntersectionObserver" in window) {
+    fanEl.classList.add("shut");
+    const opener = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { fanEl.classList.remove("shut"); opener.disconnect(); }
+    }, { threshold: 0.3 });
+    opener.observe(fanEl);
+  }
+}
+
 // ---- Smooth scrolling (Lenis) and gentle parallax -----------------------
 if (!reduce && window.Lenis) {
   try {
