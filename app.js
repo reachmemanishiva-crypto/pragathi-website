@@ -426,21 +426,23 @@ const videoShow = rows => {
   vidEl.classList.add("auto", "away");
   new IntersectionObserver(es => vidEl.classList.toggle("away", !es[es.length - 1].isIntersecting), { threshold: 0.35 }).observe(vidEl);
 };
-if (vidEl) fetch("videos.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+const videoRows = vidEl ? fetch("videos.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
   const rows = listOf(d).filter(v => v && v.title && ytId(v.id));
   if (!rows.length) throw new Error("no videos");
-  videoShow(rows);
-}).catch(() => { vidEl.innerHTML = '<p class="aempty">Videos will be added soon.</p>'; });
+  return rows;
+}) : null;
+if (vidEl) videoRows.then(videoShow).catch(() => { vidEl.innerHTML = '<p class="aempty">Videos will be added soon.</p>'; });
 if (vidEl) {
   const vb = document.createElement("dialog");
   vb.className = "lb vlb";
   vb.innerHTML = '<button type="button" class="lbx" aria-label="Close video">×</button><div class="vframe"></div>';
   document.body.appendChild(vb);
-  const shut = () => { vb.querySelector(".vframe").innerHTML = ""; vidEl.classList.remove("playing"); };
-  vb.addEventListener("close", shut);
+  const heroV = $("heroVideos");
+  const busy = on => { vidEl.classList.toggle("playing", on); if (heroV) heroV.classList.toggle("playing", on); };
+  vb.addEventListener("close", () => { vb.querySelector(".vframe").innerHTML = ""; busy(false); });
   vb.querySelector(".lbx").addEventListener("click", () => vb.close());
   vb.addEventListener("click", e => { if (e.target === vb) vb.close(); });
-  vidEl.addEventListener("click", e => {
+  const openVideo = e => {
     const c = e.target.closest("[data-id]"); if (!c || !ytId(c.dataset.id)) return;
     const f = document.createElement("iframe");
     f.src = `https://www.youtube-nocookie.com/embed/${ytId(c.dataset.id)}?autoplay=1&rel=0`;
@@ -448,10 +450,108 @@ if (vidEl) {
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     vb.querySelector(".vframe").replaceChildren(f);
-    vidEl.classList.add("playing");
+    busy(true);
     try { vb.showModal(); } catch { vb.setAttribute("open", ""); }
-  });
+  };
+  vidEl.addEventListener("click", openVideo);
+  if (heroV) heroV.addEventListener("click", openVideo);
 }
+
+// ---- Floating videos in the Home banner ---------------------------------
+// The first four videos from videos.json float beside the headline. One at a time comes to
+// the front and plays muted (wide screens only); the others, and every card on a phone, turn
+// through still frames of their video. A click opens the video with sound.
+// To remove the whole thing, delete the #heroVideos line in index.html.
+const HERO_CLIP_SECONDS = 14, HERO_CLIP_START = 15;
+const heroVideos = (box, rows) => {
+  rows = rows.slice(0, 4);
+  const n = rows.length, moving = !reduce;
+  const frame = (id, k) => `<img alt="" decoding="async" src="https://img.youtube.com/vi/${id}/hq${k}.jpg">`;
+  box.innerHTML = `<div class="hvs">
+    ${rows.map(v => `<button type="button" class="hvc" data-id="${v.id}" data-t="${esc(v.title)}" aria-label="Play video: ${esc(v.title)}"><span class="hvi"><span class="hvf">${(moving ? [1, 2, 3] : [1]).map(k => frame(v.id, k)).join("")}</span><i class="hvhex" aria-hidden="true"></i></span></button>`).join("")}
+    <div class="hvp" aria-hidden="true"><div></div></div>
+    <div class="hvbar"><button type="button" class="hvt"><i class="hvhex" aria-hidden="true"></i><span><strong></strong><small>Watch with sound</small></span></button>${moving ? '<button type="button" class="hvhold" aria-label="Pause the moving videos"></button>' : ""}</div>
+  </div>`;
+  const cards = [...box.querySelectorAll(".hvc")], title = box.querySelector(".hvt"), hold = box.querySelector(".hvhold");
+  let at = 0, shown = 0, changed = 0, player = null, ready = false;
+  const place = () => {
+    cards.forEach((c, i) => c.dataset.slot = (i - at + n) % n);
+    const v = rows[at];
+    title.dataset.id = v.id; title.dataset.t = v.title;
+    title.setAttribute("aria-label", `Play video with sound: ${v.title}`);
+    title.querySelector("strong").textContent = v.title;
+  };
+  place();
+  box.classList.add("on");
+  if (!moving) return;
+
+  // ---- the one muted player, shown over the front card only while it is really playing
+  const cue = () => { if (ready) player.loadVideoById({ videoId: rows[at].id, startSeconds: HERO_CLIP_START }); };
+  const next = () => {
+    shown = 0; changed = performance.now();
+    box.classList.remove("live");
+    at = (at + 1) % n; place(); cue();
+  };
+  const wide = matchMedia("(min-width: 1081px)");
+  const loadPlayer = () => {
+    if (player || !wide.matches || navigator.connection?.saveData) return;
+    player = true;
+    window.onYouTubeIframeAPIReady = () => {
+      player = new window.YT.Player(box.querySelector(".hvp > div"), {
+        host: "https://www.youtube-nocookie.com", videoId: rows[at].id,
+        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, iv_load_policy: 3, start: HERO_CLIP_START, origin: location.origin },
+        events: {
+          onReady: () => { ready = true; player.mute(); player.getIframe().tabIndex = -1; if (player.getVideoData?.().video_id !== rows[at].id) cue(); },
+          onStateChange: e => {
+            if (e.data === 0) { n > 1 ? next() : cue(); }           // reached the end
+            if (e.data === 1 && player.getDuration() < HERO_CLIP_START + 5 && player.getCurrentTime() > 5) player.seekTo(0);
+          },
+          onError: () => box.classList.remove("live")               // the still frames carry on
+        }
+      });
+    };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api"; s.async = true;
+    document.head.append(s);
+  };
+
+  // ---- one slow clock: decides when to play, pause and move on
+  let seen = false, was = performance.now();
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; tick(); }, { threshold: 0.4 }).observe(box);
+  const tick = () => {
+    const now = performance.now(), dt = Math.min(now - was, 1000); was = now;
+    const go = seen && !document.hidden && !box.matches(".held, .playing");
+    box.classList.toggle("still", !go);
+    if (ready) {
+      const st = player.getPlayerState();
+      if (!wide.matches || !go) { if (st === 1 || st === 3) player.pauseVideo(); }
+      else if (st === 2 || st === 5) player.playVideo();
+      const live = wide.matches && (st === 1 || (st === 2 && box.classList.contains("live")));
+      if (!live) { if (st !== 3) box.classList.remove("live"); }
+      else if (now - changed > 1100 && player.getVideoData?.().video_id === rows[at].id) box.classList.add("live");
+    } else if (go) loadPlayer();
+    if (!go || n < 2 || box.matches(":has(.hvc:hover, .hvt:hover, :focus-visible)")) return; // don't move a card someone is about to click
+    if ((shown += dt) > HERO_CLIP_SECONDS * 1000) next();
+  };
+  setInterval(tick, 250);
+  document.addEventListener("visibilitychange", tick);
+  hold.addEventListener("click", () => {
+    const off = box.classList.toggle("held");
+    hold.setAttribute("aria-label", off ? "Resume the moving videos" : "Pause the moving videos");
+    tick();
+  });
+  // The cards lean gently away from the pointer, the far ones more than the near one.
+  if (matchMedia("(hover: hover)").matches) hero.addEventListener("pointermove", e => {
+    if (box.classList.contains("still")) return;
+    box.style.setProperty("--px", (0.5 - e.clientX / innerWidth).toFixed(3));
+    box.style.setProperty("--py", (0.5 - e.clientY / innerHeight).toFixed(3));
+  }, { passive: true });
+};
+if ($("heroVideos")) videoRows.then(rows => {
+  // Wait until the page itself has finished loading, so the banner text and photo come first.
+  const start = () => (window.requestIdleCallback || setTimeout)(() => heroVideos($("heroVideos"), rows), { timeout: 1500 });
+  document.readyState === "complete" ? start() : addEventListener("load", start, { once: true });
+}).catch(() => $("heroVideos").closest(".hero").classList.remove("hvon"));
 
 // ---- Section enquiry buttons (service pages) ----------------------------
 document.addEventListener("click", e => {
