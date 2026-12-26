@@ -1,3 +1,22 @@
 {
-  "items": []
+  "items": [
+    {
+      "rating": 5,
+      "source": "Google review",
+      "text": "​We are thrilled to share that we have completed the purchase of our land. We wanted to take a moment to express our sincere gratitude for your exceptional guidance during this process.\n​From the very beginning, your deep understanding of the market and attention to detail gave us immense confidence. Thank you for always being available to answer our questions and for steering us in the right direction. We highly appreciate your professionalism and dedication",
+      "name": "Aishu Tweety"
+    },
+    {
+      "rating": 5,
+      "source": "Google review",
+      "text": "One of the most genuine and kind-hearted people I've ever met like kiruthiga. She's always ready to help, incredibly active, and full of useful knowledge. No matter the situation, she always finds a way to guide and support others with a smile. I'm truly grateful to have a person like you. Keep shining! 🌸♥️ …",
+      "name": "R Swarna Lakshmi"
+    },
+    {
+      "rating": 5,
+      "source": "Google review",
+      "text": "Kirthika has consistently provided excellent customer support. She is responsive, attentive, and ensures that all queries are handled efficiently and professionally. She also shares valuable insights about location advantages and provides detailed information about builders, offering genuine and honest feedback on the properties. Overall, she is a highly knowledgeable professional in this area, and her dedication to customer satisfaction is truly commendable.",
+      "name": "Sasi Kumar"
+    }
+  ]
 }
