@@ -244,6 +244,13 @@ const awardPic = a => safeSrc(a.photo)
   : `<div class="aph-ph">${laurel}</div>`;
 // The same photo, blurred, fills the space beside a portrait or very wide picture.
 const awardBg = a => safeSrc(a.photo) ? `<img class="aph-bg" src="${esc(a.photo)}" alt="" aria-hidden="true" loading="lazy">` : "";
+// Tidy line breaks for any title typed in the admin: "2025 -2026" stays together as
+// 2025–2026, and "Name - Company" becomes two lines instead of leaving a dash hanging.
+const awardName = t => {
+  const [name, ...rest] = String(t ?? "").trim().split(/\s+[-–—]\s+(?!\d)/);
+  const part = x => esc(x.replace(/(\d)\s*[-–—]\s*(?=\d)/g, "$1–")).replace(/\d+–\d+/g, '<span class="anum">$&</span>');
+  return part(name) + (rest.length ? `<span class="adash"> - </span><span class="atail">${part(rest.join(" - "))}</span>` : "");
+};
 const awardEl = $("awardList");
 let awardRows = [];
 // One award at a time: swipe, arrows, dots or the arrow keys. A single award gets no controls.
@@ -270,7 +277,7 @@ load("awards.json", awardEl, (a, i) => `
     <div class="aph">${awardBg(a)}${awardPic(a)}</div>
     <figcaption>
       <span class="ayr">${esc(a.year)}</span>
-      <h3>${esc(a.title)}</h3>
+      <h3${String(a.title).length > 40 ? ' class="along"' : ""}>${awardName(a.title)}</h3>
       ${a.by ? `<p class="by">${esc(a.by)}</p>` : ""}
       ${a.caption || a.note ? `<p class="cap">${esc(a.caption || a.note)}</p>` : ""}
     </figcaption>
@@ -287,7 +294,7 @@ if (awardEl) {
     const a = awardRows[at];
     lb.querySelector(".lbimg").innerHTML = awardPic(a);
     lb.querySelector(".ayr").textContent = a.year ?? "";
-    lb.querySelector("h3").textContent = a.title ?? "";
+    lb.querySelector("h3").innerHTML = awardName(a.title);
     lb.querySelector(".by").textContent = a.by ?? "";
     lb.querySelector(".cap").textContent = a.caption || a.note || "";
     lb.querySelectorAll(".lbn").forEach(b => b.hidden = awardRows.length < 2);
