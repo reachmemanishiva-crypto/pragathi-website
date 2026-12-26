@@ -1022,5 +1022,7 @@ footer .copy{padding-top:12px}
   .hvc[data-slot="2"]{--x:.5cqw;--y:9.5cqw;--s:.62;--k:0px;--hva:-3px}
   .hvc[data-slot="3"]{--x:36cqw;--y:8cqw;--s:.45;--k:0px;--hva:0px;opacity:0;pointer-events:none;visibility:hidden}
   .hvc .hvhex{display:none}
-  .hvbar{left:0;right:0;width:auto;max-width:380px;margin:auto;height:48px;top:calc(39cqw + 2px)}
+  .hvbar{left:0;right:0;width:auto;max-width:380px;margin:auto;height:48px;top:calc(39cqw + 2px);padding:0 14px 0 4px}
+  .hvhold{order:-1} /* left, away from the WhatsApp button */
+  .hvt .hvhex{display:none}
 }
