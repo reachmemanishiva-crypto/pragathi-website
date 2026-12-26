@@ -1040,7 +1040,7 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:#1b202
 
 /* glass cards */
 .svc,.services .svc,.big,.tcard,.faq details,.job,.mv article,.steps li,.steps li:first-child,.checks li,.nri .checks li,.facts,.fmsg,.tile,.callout,.quote,.map{background:var(--g);border:1px solid var(--gb);box-shadow:var(--gsh)}
-.svc,.big,.tcard,.mv article,.steps li,.fmsg,.quote,.callout,.job,.facts,.checks li,.tile,.faq details{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.svc,.big,.tcard,.mv article,.steps li,.fmsg,.quote,.callout,.job,.facts,.checks li,.faq details{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 .callout{border-left:4px solid var(--gold)}
 .callout p,.nri .lede{color:var(--soft)}
 .fmsg{border-top:4px solid var(--acc)}
@@ -1059,6 +1059,8 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:#1b202
 .sbtn,.ghost2,.awards .btn.sec{color:#a6f1ea;border-color:#5cc9c0}
 .gbtn{background:#fff;color:#14161c}
 .faq a{color:var(--acc-ink)}
+/* team names sit on black (Mani) */
+.tile{background:#0b0e10}
 .ttl{color:#a6f1ea}
 .details dt::before,.mv h3::before,.faq summary::before,.job .by::before{color:#5cd6cb}
 
