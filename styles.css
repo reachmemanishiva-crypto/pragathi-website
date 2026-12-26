@@ -1054,6 +1054,13 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:#1b202
 .steps{gap:16px}
 .steps li,.steps li:first-child{padding:18px;border-radius:14px;overflow:hidden}
 .steps li::before,.big::before{top:0;background:linear-gradient(90deg,#0e857e,#5cd6cb)}
+/* step icons: a teal hexagon beside each step's name; each step picks its icon with style="--m:var(--i-...)" */
+:root{--i-search:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7.5'/%3E%3Cpath d='M21 21l-5.2-5.2M7.5 12.5v-1.5M10.5 12.5v-4M13.5 12.5v-2.5'/%3E%3C/svg%3E");--i-trend:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 7l-8.5 8.5-5-5L2 17M16 7h6v6'/%3E%3C/svg%3E");--i-pen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E");--i-doc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4'/%3E%3C/svg%3E");--i-camera:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h4l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E")}
+.steps h3{position:relative;display:flex;align-items:center;min-height:44px;padding-left:52px;margin-bottom:10px}
+.steps h3::before{content:"";position:absolute;left:0;top:calc(50% - 22px);width:40px;height:44px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(150deg,#19b8ad,#0e857e)}
+.steps h3::after{content:"";position:absolute;left:10px;top:calc(50% - 10px);width:20px;height:20px;background:#fff;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+/* land in place after the reveal (cards used to stay 16px low, crowding the button below) */
+.anim .steps li.rv.in{transform:none}
 .svc svg{background:#ffffff26}
 .svc .ph + svg{color:#0b6f6a;background:#fff}
 .brand-t{background:#fff;border-color:#fff}
@@ -1091,6 +1098,12 @@ form.lux #status.err{color:#ffd0c9}
   main>.band:not(.hero,.phero,.ctaband,.pl)::after{display:none}
   .steps{gap:12px}
   .steps li,.steps li:first-child{padding:14px}
+}
+@media(max-width:480px){
+  .steps li,.steps li:first-child{padding-left:66px}
+  .steps h3{position:static;min-height:0;padding-left:0;margin-bottom:4px}
+  .steps h3::before{left:14px;top:18px}
+  .steps h3::after{left:24px;top:30px}
 }
 /* no blur support: solid panels instead */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
