@@ -462,7 +462,9 @@ if (vidEl) {
 // the front and plays muted (wide screens only); the others, and every card on a phone, turn
 // through still frames of their video. A click opens the video with sound.
 // To remove the whole thing, delete the #heroVideos line in index.html.
-const HERO_CLIP_SECONDS = 14, HERO_CLIP_START = 15;
+// YouTube lays its title and buttons over a video for the first seconds of play, so the still
+// frames stay up for HERO_SETTLE_MS before the moving picture fades in.
+const HERO_CLIP_SECONDS = 19, HERO_CLIP_START = 15, HERO_SETTLE_MS = 4800;
 const heroVideos = (box, rows) => {
   rows = rows.slice(0, 4);
   const n = rows.length, moving = !reduce;
@@ -473,7 +475,7 @@ const heroVideos = (box, rows) => {
     <div class="hvbar"><button type="button" class="hvt"><i class="hvhex" aria-hidden="true"></i><span><strong></strong><small>Watch with sound</small></span></button>${moving ? '<button type="button" class="hvhold" aria-label="Pause the moving videos"></button>' : ""}</div>
   </div>`;
   const cards = [...box.querySelectorAll(".hvc")], title = box.querySelector(".hvt"), hold = box.querySelector(".hvhold");
-  let at = 0, shown = 0, changed = 0, player = null, ready = false;
+  let at = 0, shown = 0, since = 0, player = null, ready = false;
   const place = () => {
     cards.forEach((c, i) => c.dataset.slot = (i - at + n) % n);
     const v = rows[at];
@@ -488,7 +490,7 @@ const heroVideos = (box, rows) => {
   // ---- the one muted player, shown over the front card only while it is really playing
   const cue = () => { if (ready) player.loadVideoById({ videoId: rows[at].id, startSeconds: HERO_CLIP_START }); };
   const next = () => {
-    shown = 0; changed = performance.now();
+    shown = 0; since = 0;
     box.classList.remove("live");
     at = (at + 1) % n; place(); cue();
   };
@@ -526,9 +528,10 @@ const heroVideos = (box, rows) => {
       const st = player.getPlayerState();
       if (!wide.matches || !go) { if (st === 1 || st === 3) player.pauseVideo(); }
       else if (st === 2 || st === 5) player.playVideo();
-      const live = wide.matches && (st === 1 || (st === 2 && box.classList.contains("live")));
-      if (!live) { if (st !== 3) box.classList.remove("live"); }
-      else if (now - changed > 1100 && player.getVideoData?.().video_id === rows[at].id) box.classList.add("live");
+      const playing = go && wide.matches && player.getVideoData?.().video_id === rows[at].id;
+      if (playing && st === 1) since = since || now;
+      else if (!playing || st !== 3) since = 0;                      // 3 = buffering: keep the last picture
+      box.classList.toggle("live", since > 0 && now - since > HERO_SETTLE_MS);
     } else if (go) loadPlayer();
     if (!go || n < 2 || box.matches(":has(.hvc:hover, .hvt:hover, :focus-visible)")) return; // don't move a card someone is about to click
     if ((shown += dt) > HERO_CLIP_SECONDS * 1000) next();

@@ -128,7 +128,7 @@ Smooth scrolling uses Lenis (MIT licence), included as `vendor/lenis.min.js`. Vi
 
 ## Floating videos (Home banner)
 
-The first four videos in `videos.json` also float beside the headline in the Home banner. On wide screens the front card plays about 14 seconds of its video, muted, then the next one takes over. Phones and tablets show changing still frames instead, and visitors who ask for reduced motion see still cards. A click opens the full video with sound.
+The first four videos in `videos.json` also float beside the headline in the Home banner. On wide screens the front card shows still frames for a few seconds while YouTube starts, plays about 14 seconds of its video, muted, then the next one takes over. Phones and tablets show changing still frames instead, and visitors who ask for reduced motion see still cards. A click opens the full video with sound.
 
 - Clip length and starting point: `HERO_CLIP_SECONDS` and `HERO_CLIP_START` in `app.js`.
 - To remove the cards, delete the `<div class="hv" id="heroVideos" ...>` line and the `hvon` class from the banner in `index.html`.
