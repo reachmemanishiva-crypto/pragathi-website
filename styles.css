@@ -726,6 +726,9 @@ form.lux.flash{animation:luxFlash 1.2s var(--ease)}
 .plh span::before{content:"";width:28px;height:20px;background:#d92d2d;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 17'%3E%3Cpath fill-rule='evenodd' d='M4 0h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zm5.5 4.5v8l6.5-4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 17'%3E%3Cpath fill-rule='evenodd' d='M4 0h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zm5.5 4.5v8l6.5-4z'/%3E%3C/svg%3E") center/contain no-repeat}
 @media(max-width:760px){.plh img{width:min(260px,85%)}}
 .phero.has-wall{background-image:linear-gradient(90deg,#16191cf0 0%,#16191cc7 50%,#16191c99 100%),var(--wall);background-size:cover;background-position:center}
+/* photo with its subject on the right (Contact Us): keep that side clear, darken it on phones where text runs across */
+.phero.wall-right{background-image:linear-gradient(90deg,#16191ce6 0%,#16191cb3 45%,#16191c1a 72%,#16191c1a 100%),var(--wall);background-position:76% 50%}
+@media(max-width:760px){.phero.wall-right{background-image:linear-gradient(90deg,#16191ce0,#16191ca6),var(--wall);background-position:78% 50%}}
 
 /* What our clients say */
 .reviews{background:linear-gradient(180deg,var(--bg),light-dark(#f4f7f6,#16191c))}
