@@ -126,3 +126,47 @@ collections:
               - { name: type, label: "Type (for example Full time)", widget: string, required: false }
               - { name: experience, label: Experience, widget: string, required: false }
               - { name: summary, label: "Short description", widget: text, required: false }
+
+      - name: chat
+        label: Chat assistant
+        file: chat.json
+        fields:
+          - { name: on, label: "Show the chat button on the website", widget: boolean, required: false, default: true }
+          - { name: greeting, label: "First message", widget: text, hint: "Keep saying that it is an automatic assistant, so visitors know no one is typing." }
+          - { name: no_match, label: "Reply when it has no answer", widget: text }
+          - name: items
+            label: Questions and replies
+            label_singular: Question
+            widget: list
+            summary: "{{question}}"
+            hint: "If working hours, address or phone change, update them here as well as on the Contact page."
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: words, label: "Words visitors may type", widget: text, hint: "Separate with commas. A typed question gets the reply whose words fit it best." }
+              - { name: answer, label: Reply, widget: text }
+              - name: buttons
+                label: Buttons under the reply
+                widget: select
+                multiple: true
+                required: false
+                options:
+                  - { label: "Ask for a call back", value: callback }
+                  - { label: "WhatsApp us", value: whatsapp }
+                  - { label: "Call us", value: call }
+                  - { label: "Get directions", value: map }
+                  - { label: "Page: Send an enquiry (Contact Us)", value: contact.html }
+                  - { label: "Page: Property Advisory", value: property-advisory.html }
+                  - { label: "Page: Property Management", value: property-management.html }
+                  - { label: "Page: Resale and Rental", value: resale-rental.html }
+                  - { label: "Page: Construction and Interiors", value: construction-interiors.html }
+                  - { label: "Page: Legal Verification", value: legal-verification.html }
+                  - { label: "Page: Financial Advisory", value: loans.html }
+                  - { label: "Page: Careers", value: careers.html }
+                  - { label: "Page: About Us", value: about.html }
+                  - { label: "Page: Home", value: index.html }
+              - { name: first, label: "Show this question when the chat opens", widget: boolean, required: false, default: false }
+              - name: topic
+                label: Topic in the Google Sheet for a call back
+                widget: select
+                required: false
+                options: ["", "Property Advisory", "Property Management", "Resale and Rental", "Construction, Interiors and Repairs", "Legal Verification", "Financial Advisory", "Careers", "Something else"]

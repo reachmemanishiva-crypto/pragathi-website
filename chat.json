@@ -1,0 +1,248 @@
+{
+  "on": true,
+  "greeting": "Hello! I am the automatic assistant of Pragathi Proptech. I answer common questions with ready replies. What would you like to know?",
+  "no_match": "Sorry, I don't have an answer for that. Our team can help you directly.",
+  "items": [
+    {
+      "question": "What services do you offer?",
+      "words": "services, service, what do you do, offer, help with, verticals",
+      "answer": "We offer six services under one roof: Property Advisory, Property Management, Resale and Rental, Construction and Interiors, Legal Verification, and Financial Advisory. Which one would you like to see?",
+      "buttons": [
+        "property-advisory.html",
+        "property-management.html",
+        "resale-rental.html",
+        "construction-interiors.html",
+        "legal-verification.html",
+        "loans.html"
+      ],
+      "first": true,
+      "topic": ""
+    },
+    {
+      "question": "I want to buy a property",
+      "words": "buy, buying, purchase, invest, investment, investor, advisory, advice, consultant, builder, roi, plot, land, villa, apartment, flat, home, house",
+      "answer": "Our Property Advisory team helps you choose well before you commit. They study the area, check the builder's record, verify zoning and legal papers, and estimate returns, for homes, plots and commercial property.",
+      "buttons": [
+        "property-advisory.html",
+        "callback"
+      ],
+      "first": true,
+      "topic": "Property Advisory"
+    },
+    {
+      "question": "I want to sell or rent out my property",
+      "words": "sell, selling, resale, rent, renting, rental, rent out, lease, let out, landlord, valuation, list my property",
+      "answer": "Our Resale and Rental team helps owners sell at true market value and find verified tenants. They handle valuation, marketing, site visits, negotiation and paperwork, for homes, commercial spaces and land.",
+      "buttons": [
+        "resale-rental.html",
+        "callback"
+      ],
+      "first": true,
+      "topic": "Resale and Rental"
+    },
+    {
+      "question": "Can you look after my property?",
+      "words": "manage, management, property management, look after, maintain, maintenance, caretaker, keys, inspection, vacant, encroachment, property tax, propcare",
+      "answer": "Yes. Our Property Management team looks after tenants, rent collection, keys, inspections, property tax and bills, maintenance and protection of vacant land. You receive photo and video updates.",
+      "buttons": [
+        "property-management.html",
+        "callback"
+      ],
+      "first": true,
+      "topic": "Property Management"
+    },
+    {
+      "question": "Can you find tenants for my property?",
+      "words": "tenant, tenants, find tenants, police verification, background check, rent collection, rental agreement, lease agreement",
+      "answer": "Yes. We connect landlords with corporate executives, IT professionals and verified families, and handle background and police verification and the lease agreement.",
+      "buttons": [
+        "resale-rental.html",
+        "property-management.html",
+        "callback"
+      ],
+      "first": false,
+      "topic": "Resale and Rental"
+    },
+    {
+      "question": "I live abroad. Can you help me?",
+      "words": "nri, abroad, overseas, foreign, outside india, outside chennai, dubai, usa, uk, singapore",
+      "answer": "Yes. We act as a local custodian in Chennai for NRI and outstation owners, with photo and video reports and a team here for urgent issues. We also advise NRIs who want to invest.",
+      "buttons": [
+        "property-management.html",
+        "property-advisory.html",
+        "callback"
+      ],
+      "first": false,
+      "topic": "Property Management"
+    },
+    {
+      "question": "Do you build or renovate homes?",
+      "words": "build, building, construct, construction, renovate, renovation, interior, interiors, kitchen, modular kitchen, repair, repairs, waterproofing, leak, leaking, leakage, roof, crack, painting, solar, plumbing, electrical, cleaning, contractor, architect",
+      "answer": "Yes. Our Construction and Interiors team handles turnkey homes, renovation, commercial fit-outs, modular kitchens and interiors, waterproofing and repairs, solar, and deep cleaning.",
+      "buttons": [
+        "construction-interiors.html",
+        "callback"
+      ],
+      "first": false,
+      "topic": "Construction, Interiors and Repairs"
+    },
+    {
+      "question": "Can you check my property documents?",
+      "words": "legal, lawyer, document, documents, title, deed, sale deed, patta, chitta, adangal, ec, encumbrance, encumbrance certificate, registration, rera, cmda, dtcp, power of attorney, verify, verification",
+      "answer": "Yes. Our Legal Verification team checks title deeds and encumbrance certificates, drafts sale and other deeds, and supports registration and patta transfer. I can't give legal advice in this chat, so please share the details with the team.",
+      "buttons": [
+        "legal-verification.html",
+        "callback"
+      ],
+      "first": false,
+      "topic": "Legal Verification"
+    },
+    {
+      "question": "Can you help me get a home loan?",
+      "words": "loan, loans, home loan, finance, financial, bank, banks, emi, mortgage, interest rate, interest rates, rate of interest, balance transfer, loan against property, cibil",
+      "answer": "Yes. Our Financial Advisory team helps with home, plot and construction loans, loans against property and balance transfers, through banks such as SBI, HDFC, ICICI, Axis and LIC HFL. Rates and approval are decided by the bank, so I can't quote them here.",
+      "buttons": [
+        "loans.html",
+        "callback"
+      ],
+      "first": false,
+      "topic": "Financial Advisory"
+    },
+    {
+      "question": "How much do you charge?",
+      "words": "price, prices, pricing, cost, costs, charge, charges, fee, fees, commission, brokerage, quote, quotation, estimate, rates, discount, offer price, how much, budget",
+      "answer": "It depends on the property and the work, so I can't give a figure in this chat. You can start with a free consultation, and our team will explain the cost for your case.",
+      "buttons": [
+        "callback",
+        "whatsapp"
+      ],
+      "first": false,
+      "topic": ""
+    },
+    {
+      "question": "Is the consultation free?",
+      "words": "free, consultation, free consultation, appointment, book, booking, meeting, schedule, site visit",
+      "answer": "Yes, you can start with a free consultation. Leave your name and number and our team will contact you, or send an enquiry with more details.",
+      "buttons": [
+        "callback",
+        "contact.html"
+      ],
+      "first": false,
+      "topic": ""
+    },
+    {
+      "question": "Which properties do you have for sale or rent?",
+      "words": "listing, listings, available, availability, properties for sale, property for sale, house for rent, flat for rent, home for rent, house for sale, flat for sale, plot for sale, land for sale, looking for a house, looking for a flat, rent a, for rent, need a house, need a flat, show me properties, 1bhk, 2bhk, 3bhk, 1 bhk, 2 bhk, 3 bhk, bhk",
+      "answer": "I can't show property listings in this chat. Tell our team the area, budget and type of property you have in mind, and they can take it from there.",
+      "buttons": [
+        "callback",
+        "whatsapp"
+      ],
+      "first": false,
+      "topic": ""
+    },
+    {
+      "question": "What are your working hours?",
+      "words": "hours, working hours, office hours, timing, timings, time, open, closed, close, holiday, today, tomorrow, monday, tuesday, wednesday, thursday, friday, saturday, sunday, weekend",
+      "answer": "We are open Wednesday to Monday, 10:00 AM to 7:00 PM, including Saturday and Sunday. Tuesday is our weekly holiday.",
+      "buttons": [
+        "call",
+        "whatsapp"
+      ],
+      "first": true,
+      "topic": ""
+    },
+    {
+      "question": "Where is your office?",
+      "words": "address, office, location, located, where are you, directions, map, visit, reach you, rajakilpakkam",
+      "answer": "Our office is at Akshyam Towers, 24, 3rd Floor, Madambakkam Main Road, Rajakilpakkam, Chennai - 600073.",
+      "buttons": [
+        "map",
+        "call"
+      ],
+      "first": true,
+      "topic": ""
+    },
+    {
+      "question": "How can I contact you?",
+      "words": "contact, phone, phone number, mobile, number, email, mail, whatsapp, call, reach",
+      "answer": "Call or WhatsApp us on +91 8838313233, or email pragathiproptech@gmail.com. You can also send an enquiry from the Contact Us page.",
+      "buttons": [
+        "call",
+        "whatsapp",
+        "contact.html"
+      ],
+      "first": false,
+      "topic": ""
+    },
+    {
+      "question": "Which areas do you serve?",
+      "words": "area, areas, cover, serve, which places, city, tambaram, selaiyur, madambakkam, sembakkam, medavakkam, chromepet, velachery, omr, ecr, tamil nadu, coimbatore, madurai",
+      "answer": "We serve Rajakilpakkam, Tambaram, Selaiyur, Madambakkam, Sembakkam, Medavakkam, Chromepet, Velachery, and across Chennai and Tamil Nadu.",
+      "buttons": [
+        "callback"
+      ],
+      "first": false,
+      "topic": ""
+    },
+    {
+      "question": "Are you hiring?",
+      "words": "job, jobs, career, careers, hiring, vacancy, vacancies, opening, openings, work with you, apply, resume, cv, internship, salary",
+      "answer": "Our Careers page shows the current openings, and you can apply from there.",
+      "buttons": [
+        "careers.html"
+      ],
+      "first": false,
+      "topic": "Careers"
+    },
+    {
+      "question": "Who is behind Pragathi Proptech?",
+      "words": "about you, about us, about pragathi, about your company, company, founder, owner, team, manikandan, archana, since when, established, experience",
+      "answer": "Pragathi Proptech Private Limited is a real estate solutions company in Chennai, founded in 2022 by Manikandan Shivakumar, with Co-Founder Archana Manikandan. The About Us page introduces the team.",
+      "buttons": [
+        "about.html"
+      ],
+      "first": false,
+      "topic": ""
+    },
+    {
+      "question": "Do you have reviews or awards?",
+      "words": "review, reviews, award, awards, testimonial, trust, trusted, genuine, rating",
+      "answer": "You can see our awards on the About Us page. Our Google reviews are linked on the Home page.",
+      "buttons": [
+        "about.html",
+        "index.html"
+      ],
+      "first": false,
+      "topic": ""
+    },
+    {
+      "question": "Can I talk to a person?",
+      "words": "your name, who are you, person, human, agent, real person, someone, talk, speak, call back, callback, call me, contact me, advisor, executive, complaint, robot, bot, chatbot",
+      "answer": "Of course. I am only an automatic assistant. Leave your number for a call back, or call or WhatsApp our team directly.",
+      "buttons": [
+        "callback",
+        "call",
+        "whatsapp"
+      ],
+      "first": true,
+      "topic": ""
+    },
+    {
+      "question": "Hello",
+      "words": "hi, hii, hello, hey, vanakkam, namaste, good morning, good afternoon, good evening",
+      "answer": "Hello! Ask me about our services, working hours or office, or tap a question below.",
+      "buttons": [],
+      "first": false,
+      "topic": ""
+    },
+    {
+      "question": "Thank you",
+      "words": "thanks, thank you, thank, ok, okay, great, super, nice, bye",
+      "answer": "You're welcome. If you need anything else, just ask.",
+      "buttons": [],
+      "first": false,
+      "topic": ""
+    }
+  ]
+}
