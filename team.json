@@ -12,16 +12,51 @@
       "sample": true
     },
     {
-      "name": "Sandilyan A",
-      "title": "Property Advisor",
-      "photo": "",
+      "name": "Sandilyan Arivazhagan",
+      "title": "Director - Sales",
+      "photo": "img/uploads/dsc09989.jpg",
       "sample": true
     },
     {
-      "name": "Team member name",
-      "title": "Legal Advisor",
-      "photo": "",
+      "name": "Vignesh Senthilkumar",
+      "title": "Director - Sales",
+      "photo": "img/uploads/dsc09976.jpg",
       "sample": true
+    },
+    {
+      "name": "Sridhar D",
+      "title": "Property Advisor",
+      "photo": "img/uploads/1773560228121.jpg"
+    },
+    {
+      "name": "Udhayakumar D",
+      "title": "Property Advisor",
+      "photo": "img/uploads/9155.jpg"
+    },
+    {
+      "name": "Reetha D",
+      "title": "Property Advisor",
+      "photo": "img/uploads/9155a.jpg"
+    },
+    {
+      "title": "Property Advisor",
+      "name": "Sharumathi E",
+      "photo": "img/uploads/39e8763accd2d9f19c19fc557ba2e08fc62ce9c85e6e31ffd75190aa06552483.png"
+    },
+    {
+      "name": "Kirthika R",
+      "title": "Investment Expert",
+      "photo": "img/uploads/whatsapp-image-2026-10-05-at-5.46.57-pm.jpeg"
+    },
+    {
+      "title": "Investment Expert",
+      "photo": "img/uploads/1781095971073.png",
+      "name": "Arunkumar S"
+    },
+    {
+      "name": "Tamilselvan P",
+      "title": "Property Advisor",
+      "photo": "img/uploads/img-20261005-wa0016.jpg.jpeg"
     }
   ]
 }
