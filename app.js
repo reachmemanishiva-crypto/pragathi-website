@@ -320,6 +320,12 @@ load("team.json", $("teamList"), m => `
     </div>
   </article>`, "Team profiles will be added soon.");
 
+// Founder's message photo: set in the admin (Team > Founder's photo); the one in about.html shows until then
+const founderPhoto = $("founderPhoto");
+if (founderPhoto) fetch("team.json", { cache: "no-cache" }).then(r => r.json()).then(t => {
+  if (safeSrc(t.founder_photo) && founderPhoto.getAttribute("src") !== t.founder_photo) founderPhoto.src = t.founder_photo;
+}).catch(() => {});
+
 load("jobs.json", $("jobList"), j => `
   <article class="job">
     <div><h3>${esc(j.title)}</h3><p class="by">${[j.location, j.type, j.experience].filter(Boolean).map(esc).join(" · ")}</p>${j.summary ? `<p>${esc(j.summary)}</p>` : ""}</div>
