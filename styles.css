@@ -98,6 +98,7 @@ nav .sub a[aria-current]{color:#14161c;font-weight:600;box-shadow:inset 3px 0 0 
 .about p+p{margin-top:14px}
 .facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
 .facts div{background:var(--bg);padding:20px}
+.facts div:first-child{grid-column:1/-1}
 .facts dt{font-size:13px;color:var(--soft)}
 .facts dd{margin:4px 0 0;font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:26px;line-height:1.1}
 .facts dd.tbd{color:var(--soft);font-family:"Instrument Sans",sans-serif;font-weight:500;font-size:16px}
@@ -546,8 +547,8 @@ form.lux #status{margin:-4px 0 0}
 .facts dt::before{color:var(--gold)}
 .facts div:nth-child(1) dt::before{--m:var(--i-building)}
 .facts div:nth-child(2) dt::before{--m:var(--i-pin)}
-.facts div:nth-child(3) dt::before{--m:var(--i-user)}
-.facts div:nth-child(4) dt::before{--m:var(--i-calendar)}
+.facts div:nth-child(3) dt::before{--m:var(--i-calendar)}
+.facts div:nth-child(n+4) dt::before{--m:var(--i-user)}
 /* form labels */
 form label[for]:not(.check)::before{color:var(--acc);margin-right:7px;width:15px;height:15px}
 form label.check::before,form label[for=company_website]::before{display:none}

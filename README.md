@@ -107,7 +107,7 @@ Each opening gets an Apply button that opens the contact form with "Careers" sel
 
 ## 5. Fill in the placeholders
 
-Search `about.html` and `contact.html` for "to be added" (and the draft mission and vision in `about.html`) and replace: founding year, headquarters city, CIN, office address, phone, email and working hours.
+Search `about.html` and `contact.html` for "to be added" (and the draft mission and vision in `about.html`) and replace: CIN and working hours.
 The service cards on `property-advisory.html` and `property-management.html` are samples: edit their text in those files.
 
 ## 6. Logo and colours
