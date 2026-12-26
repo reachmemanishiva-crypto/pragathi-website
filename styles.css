@@ -838,7 +838,7 @@ footer .copy{padding-top:12px}
 
 /* ---- Property Light: the logo's lamp lights up a video screen (always bright, like Awards) ---- */
 .pl{color-scheme:light;position:relative;overflow:hidden;isolation:isolate;color:var(--ink);background:linear-gradient(115deg,#fff6de 0%,#fffdf7 38%,#e6f5f3 100%)}
-.plgrid{--w:clamp(560px,calc((100svh - 284px)/.703),800px);display:grid;grid-template:"head show" auto "topics show" auto "cta show" auto/minmax(0,1fr) minmax(0,var(--w));column-gap:clamp(28px,4vw,60px);align-content:center}
+.plgrid{--w:clamp(560px,calc((100svh - 284px)/.703),800px);display:grid;grid-template:"head show" auto "topics show" auto "cta show" auto/minmax(390px,1fr) minmax(0,var(--w));column-gap:clamp(28px,4vw,60px);align-content:center}
 .plhead{grid-area:head;align-self:end}
 .plshow{grid-area:show;align-self:center}
 .pltopics{grid-area:topics}
