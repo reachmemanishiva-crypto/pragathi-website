@@ -1,3 +1,25 @@
 {
-  "items": []
+  "items": [
+    {
+      "title": "Sales Executive",
+      "location": "Rajakilpakkam, Chennai",
+      "type": "Full Time",
+      "experience": "0 - 2 Years",
+      "summary": "Job Description \nWe are looking for enthusiastic and target-driven Sales Executives to join our team.\n\nKey Responsibilities:\n- Generate new leads through calls, references, and other marketing channels.\n- Understand customer requirements and suggest suitable residential and commercial properties.\n- Explain project details, pricing, amenities, and payment plans to prospective buyers.\n- Arrange property site visits and coordinate with customers.\n- Follow up with potential customers and convert enquiries into successful sales.\n- Build and maintain strong customer relationships.\n- Achieve monthly sales targets and contribute to business growth.\n- Maintain accurate customer and sales activity records.\n"
+    },
+    {
+      "summary": "Key Responsibilities:\n- Lead, manage, and motivate the real estate sales team.\n- Develop and implement sales strategies to achieve business targets.\n- Monitor daily sales activities, team performance, and lead conversions.\n- Allocate leads and ensure timely customer follow-ups.\n- Handle important client meetings and property negotiations.\n- Coordinate property site visits and drive successful deal closures.\n- Build strong relationships with builders, developers, and customers.\n- Identify new business opportunities and generate revenue.\n- Conduct regular team meetings and provide sales training.\n- Prepare daily, weekly, and monthly sales performance reports.\n- Ensure customer satisfaction and maintain professional service standards.",
+      "experience": "1-3 Years",
+      "type": "Full Time",
+      "location": "Rajakilpakkam, Chennai",
+      "title": "Sales Manager"
+    },
+    {
+      "location": "Rajakilpakkam, Chennai",
+      "experience": "0-3 Years",
+      "type": "Full Time",
+      "summary": "Key Responsibilities:\n- Design attractive social media creatives for Instagram, Facebook, and other platforms.\n- Create real estate project advertisements, promotional posters, and campaign creatives.\n- Design brochures, flyers, banners, business cards, and marketing materials.\n- Create YouTube thumbnails and promotional graphics.\n- Develop creative concepts for property marketing campaigns.\n- Maintain brand consistency across all designs.\n- Edit and enhance property images for marketing purposes.\n- Work closely with the digital marketing and sales teams.\n- Complete design projects within assigned deadlines.",
+      "title": "Graphic Designer"
+    }
+  ]
 }
