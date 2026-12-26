@@ -836,7 +836,7 @@ footer .copy{padding-top:12px}
 .hero .wrap:not(:has(.hero-photo)) .copy{max-width:760px;padding-block:clamp(40px,7vw,110px)}
 @media(max-width:820px){.hero .wrap:not(:has(.hero-photo)) .copy{padding-block:12px 40px}}
 
-/* ---- Property Light: the logo's lamp lights up a video screen (always bright, like Awards) ---- */
+/* ---- Property Light: the logo's lamp lights up a video screen ---- */
 .pl{color-scheme:light;position:relative;overflow:hidden;isolation:isolate;color:var(--ink);background:linear-gradient(115deg,#fff6de 0%,#fffdf7 38%,#e6f5f3 100%)}
 .plgrid{--w:clamp(560px,calc((100svh - 284px)/.703),800px);display:grid;grid-template:"head show" auto "topics show" auto "cta show" auto/minmax(390px,1fr) minmax(0,var(--w));column-gap:clamp(28px,4vw,60px);align-content:center}
 .plhead{grid-area:head;align-self:end}
@@ -906,7 +906,7 @@ footer .copy{padding-top:12px}
   .plbeam::before{animation:plsway 11s ease-in-out infinite alternate}
   .plbeam::after{animation:plpulse 4s ease-in-out infinite alternate}
 }
-@keyframes plsway{from{transform:rotate(-4deg)}to{transform:rotate(14deg)}}
+@keyframes plsway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes plpulse{from{opacity:.65;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.plpic img,.plglow img,.plgo,.plth{transition:none}.plpic img{transform:none}.plplay:hover .plpic::after{transition:none;transform:translateX(-110%)}}
 @media(max-width:1020px){
@@ -932,3 +932,19 @@ footer .copy{padding-top:12px}
   .pltopics{grid-template-columns:minmax(0,1fr);gap:0}
   .pltopics li:not(:last-child){background:linear-gradient(#d4a62a,#d4a62a) 19px 44px/2px 100% no-repeat}
 }
+
+/* Property Light on a dark stage, so the lamp's beam really shines */
+.pl{color-scheme:dark;--ink:#fff;--soft:#d3dfe0;background:radial-gradient(90% 120% at 78% 45%,#0f5f5c 0%,transparent 62%),linear-gradient(115deg,#123235 0%,#0c2629 45%,#171c20 100%)}
+.pl .plh img{filter:drop-shadow(0 1px 5px #06222499)}
+.pl .plh span{color:#fff}
+.pl .plh span::before{-webkit-mask:none;mask:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 17'%3E%3Crect width='24' height='17' rx='4' fill='%23e23434'/%3E%3Cpath d='M9.5 4.5v8l6.5-4z' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+.plbeam::before{background:conic-gradient(from 72deg,#ffd97200 0deg,#ffd97288 9deg,#ffe7a6c4 18deg,#ffd97288 27deg,#ffd97200 36deg);mix-blend-mode:screen}
+.plbeam::after{left:-130px;top:-130px;width:260px;height:260px;background:radial-gradient(circle,#fff1c4 0,#ffc24fcc 9%,#ffb52e66 30%,transparent 70%)}
+.pltopics li::before{background:linear-gradient(150deg,#19b8ad,#0e857e)}
+.pltopics strong{color:#ffe3a0}
+.plglow{opacity:.7}
+.plplay{box-shadow:0 0 0 4px #fff,0 0 0 6px #d4a62a,0 34px 70px -20px #000}
+.plth{box-shadow:0 0 0 2px #ffffffd9,0 10px 20px -10px #000}
+.plthumb.on .plth{box-shadow:0 0 0 3px #ffcf5c,0 16px 24px -12px #000}
+.plt{color:#e4ecec}
+.plthumb.on .plt{color:#ffe3a0}
