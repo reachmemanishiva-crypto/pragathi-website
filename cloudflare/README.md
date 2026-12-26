@@ -1,6 +1,6 @@
 # Hosting on Cloudflare (free plan)
 
-Cloudflare builds the site from the `main` branch with `npx wrangler deploy`. That runs `build.mjs`, which copies the site into `dist/` and swaps the Netlify admin login for a GitHub one. `worker.js` handles the admin sign-in, short addresses such as `/about`, and missing pages.
+Cloudflare builds the site from the `main` branch with `npx wrangler deploy`. There is no build step; `.assetsignore` lists the files that stay private. `worker.js` handles the admin sign-in, short addresses such as `/about`, and missing pages.
 
 ## One-time setup
 
@@ -9,5 +9,7 @@ Cloudflare builds the site from the `main` branch with `npx wrangler deploy`. Th
 3. In the Cloudflare project, under **Settings > Variables and Secrets**, add the app's client ID as `GITHUB_CLIENT_ID` and its client secret as the secret `GITHUB_CLIENT_SECRET`. Never put the client secret in this repository.
 
 Anyone who edits content needs a GitHub account with write access to this repository.
+
+`www.pragathiproptech.in` is a proxied CNAME, and a Redirect Rule in Cloudflare sends it to the main address.
 
 When the site's address changes, update the callback in the GitHub OAuth app.

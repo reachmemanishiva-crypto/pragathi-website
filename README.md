@@ -7,58 +7,25 @@ Shared files: `styles.css`, `app.js` (menu, footer, lists and forms), and the co
 
 The menu and footer are built from the `MENU` list at the top of `app.js`.
 
-## 1. Go live and switch on the admin panel (one-time, about 20 minutes)
+## 1. Hosting and the admin panel
 
-The admin panel lives at `yoursite/admin/`. From there you can change the banner images, add awards with photos and captions, add brand logos, team members, YouTube videos and job openings, all without touching code. Each save goes live in about a minute.
+The site is live at https://pragathiproptech.in on Cloudflare's free plan. Every change on the `main` branch is published in about a minute. `cloudflare/README.md` explains the setup.
 
-It needs two free accounts: **GitHub** (keeps the website files and every change) and **Netlify** (hosts the site and handles the admin login).
-
-**Step 1. Put the files on GitHub**
-1. Sign up at https://github.com (free).
-2. Click **New repository**. Name it `pragathi-website`, choose **Private**, tick **Add a README file**, and click **Create repository**.
-3. Unzip `pragathi-site.zip` on your computer. Open the `pragathi-site` folder and select everything inside it.
-4. In the repository, click **Add file > Upload files**, drag the selected files and folders in, and click **Commit changes**.
-
-**Step 2. Host it on Netlify**
-1. Sign up at https://app.netlify.com using **Sign up with GitHub**.
-2. Click **Add new site > Import an existing project > GitHub**, allow access, and pick `pragathi-website`.
-3. Leave every build setting empty and click **Deploy**. In a minute the site is live at an address like `something.netlify.app`.
-
-**Step 3. Turn on the admin login**
-1. In Netlify, open your site, then **Site configuration > Identity** and click **Enable Identity**.
-2. Under **Registration**, choose **Invite only** (so nobody else can sign up).
-3. Under **Services > Git Gateway**, click **Enable Git Gateway**.
-4. Go to the **Identity** tab, click **Invite users**, and enter your email address.
-5. Open the invite email, click the link, and choose a password.
-
-**Step 4. Use the admin panel**
-Go to `https://your-site/admin/`, log in, pick a section (Awards, Brands, Banners and so on), make your changes, then click **Publish**. Images you upload are stored in `img/uploads/`.
-
-**Step 5. Use your own domain (optional)**
-In Netlify go to **Domain management > Add a domain**, enter `pragathiproptech.com`, and follow the steps to point your domain to Netlify. HTTPS is set up automatically.
-
-On Netlify, the enquiry forms also arrive under **Forms** in your Netlify dashboard with no extra setup. Section 2 explains how to send them to a Google Sheet as well.
+The admin panel is at https://pragathiproptech.in/admin/. Sign in with GitHub. From there you can change the banner images, add awards with photos and captions, brand logos, team members, YouTube videos and job openings, all without touching code. To let someone else edit, add them as a collaborator on this GitHub repository.
 
 You can still edit the JSON files by hand as described below (entries go inside the `"items": [ ... ]` list); the admin panel simply edits the same files for you.
 
 ## 2. Get the general enquiries
 
-On Netlify, every enquiry is stored automatically.
+Every enquiry is added as a row in the company's Google Sheet: date, name, phone, email, topic, message and consent.
 
-- **See them:** Netlify dashboard → your site → **Forms** → `general-enquiry`.
-- **Extract them:** on that page, click **Download as CSV**. Opens in Excel or Google Sheets.
-- **Email alerts:** **Site configuration → Notifications → Form submission notifications → Add notification → Email**.
-
-Fields captured: name, phone, email, city, topic, message, consent, plus Netlify's own date and time.
-Netlify's free tier includes 100 form submissions a month; check current limits on netlify.com/pricing.
-
-### Option B: send enquiries straight to a Google Sheet (any host)
+To send them to a different Sheet:
 
 1. Create a new, empty Google Sheet (for example "Pragathi website enquiries").
 2. **Extensions → Apps Script**. Delete what's there, paste everything from `google-sheet-script.gs`, and click Save.
 3. **Deploy → New deployment**, gear icon → **Web app**. Execute as *Me*, Who has access *Anyone*. Click Deploy and approve the Google permission prompt.
-4. Copy the **Web app URL** (ends in `/exec`) and paste it between the quotes of `const ENQUIRY_ENDPOINT = "";` in `app.js`.
-5. Put the site online (Netlify Drop, GitHub Pages or your own host) and send a test enquiry. It appears as a new row, with headers added automatically.
+4. Copy the **Web app URL** (ends in `/exec`) and paste it as the value of `ENQUIRY_ENDPOINT` in `app.js`.
+5. Publish the change and send a test enquiry. It appears as a new row, with headers added automatically.
 
 The Sheet is your enquiry log; **File → Download → CSV** or **Excel** to extract.
 For an email on each new enquiry: in the Sheet, **Tools → Notification settings → Edit notifications → Any changes are made → Email right away**.

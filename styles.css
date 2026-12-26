@@ -699,7 +699,7 @@ form.lux #status{min-height:0;margin:0}form.lux #status:empty{display:none}
   .mv article{padding:20px}
   .fmsg{padding:20px}
   .map iframe{aspect-ratio:16/11}
-  .wa{height:52px;padding:0 10px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px))} /* clears the Netlify badge */
+  .wa{height:52px;padding:0 10px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   .wa svg{width:30px;height:30px}
   footer.band{padding-block:28px}
   .flinks{gap:2px 14px;font-size:14px}

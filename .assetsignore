@@ -1,0 +1,7 @@
+# Files in this repository that should not be published on the website.
+.*
+cloudflare
+README.md
+wrangler.jsonc
+*.gs
+node_modules

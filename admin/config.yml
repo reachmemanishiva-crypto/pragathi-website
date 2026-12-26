@@ -1,10 +1,12 @@
 # Admin panel for the Pragathi Proptech website (Decap CMS).
-# Open https://YOUR-SITE/admin/ and log in. Every save updates the site in about a minute.
+# Open https://pragathiproptech.in/admin/ and sign in with GitHub. Every save updates the site in about a minute.
 backend:
-  name: git-gateway
+  name: github
+  repo: reachmemanishiva-crypto/pragathi-website
+  auth_scope: public_repo
   branch: main
 
-site_url: https://www.pragathiproptech.com
+site_url: https://pragathiproptech.in
 logo_url: /img/logo.png
 media_folder: img/uploads
 public_folder: img/uploads

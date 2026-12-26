@@ -4,9 +4,9 @@
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "build": { "command": "node cloudflare/build.mjs" },
   "assets": {
-    "directory": "dist",
+    // The whole repository, minus what .assetsignore lists.
+    "directory": ".",
     "binding": "ASSETS",
     // Serve /about.html as it is, matching the canonicals, sitemap and menu links.
     // Anything that isn't a file goes to cloudflare/worker.js.

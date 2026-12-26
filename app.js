@@ -1,8 +1,6 @@
 {
 // ---- Settings ---------------------------------------------------------
-// Paste your Google Apps Script web app URL (ends in /exec) between the quotes
-// to send every enquiry to your Google Sheet. See README.md.
-// Left empty, the form falls back to Netlify Forms (only works on Netlify).
+// Google Apps Script web app URL (ends in /exec). Every enquiry goes to the Google Sheet behind it. See README.md.
 const ENQUIRY_ENDPOINT = "https://script.google.com/macros/s/AKfycbzn9YkDUMSoBCjSfPfbI_kUKtiP-2oeJ3RJOzo5Y6o4V_l9PLF5QqR64hChSr30LTl7GQ/exec";
 
 // Home banner wallpaper. Leave empty for the animated hexagon wallpaper, or put
@@ -29,9 +27,6 @@ const MENU = [
   ["careers", "Careers", "careers.html"],
   ["contact", "Contact Us", "contact.html"]
 ];
-
-// Admin invite and password links land on the home page; send them to /admin/.
-if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace("/admin/" + location.hash);
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -504,12 +499,7 @@ if (form) {
     const data = new URLSearchParams(new FormData(form));
     send.disabled = true; say("Sending…");
     try {
-      if (ENQUIRY_ENDPOINT) {
-        await fetch(ENQUIRY_ENDPOINT, { method: "POST", mode: "no-cors", body: data });
-      } else {
-        const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() });
-        if (!r.ok) throw new Error(r.status);
-      }
+      await fetch(ENQUIRY_ENDPOINT, { method: "POST", mode: "no-cors", body: data });
       form.reset();
       if (form.dataset.topic) topic.value = form.dataset.topic;
       say("Thank you. Your enquiry has been received and our team will be in touch soon.", "ok");
