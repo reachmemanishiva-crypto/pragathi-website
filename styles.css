@@ -1,5 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181b);--ink:light-dark(#14161c,#eef0f3);--soft:light-dark(#5a5f6b,#a7adb8);--line:light-dark(#e2e4e6,#2b3036);--deep:light-dark(#22262b,#111315);--acc:#0e857e;--acc-ink:light-dark(#0b6f6a,#4fd1c5);--card:light-dark(#f3f4f4,#1d2125);--gold:#d4a62a;--gold-ink:light-dark(#8f6b0e,#e6bf55)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#20272b;--ink:#fff;--soft:#f3fbfa;--line:#ffffff33;--deep:#111315;--acc:#0e857e;--acc-ink:#8ceae1;--card:#ffffff17;--gold:#d4a62a;--gold-ink:#f0cc66}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -776,10 +775,6 @@ form.lux.flash{animation:luxFlash 1.2s var(--ease)}
 /* ---- tighter section rhythm (Dec 21) ---- */
 .band{padding-block:clamp(36px,4.2vw,60px)}
 .phero.withform{padding-block:clamp(32px,4vw,52px)}
-/* back-to-back sections on the same background read as one gap, not two */
-.services.band+.services.band,
-.brands.band+.reviews.band,
-.band:not(.hero,.phero,.services,.awards,.ctaband,.nri,.light,.reviews)+.band:not(.hero,.phero,.services,.awards,.ctaband,.nri,.light,.reviews,footer){padding-top:0}
 .founder.solo{margin-top:28px}
 .vh{margin-top:32px}
 @media(max-width:760px){
@@ -1015,3 +1010,86 @@ footer .copy{padding-top:12px}
 }
 @keyframes fsay{from{translate:0 3px}to{translate:0 -5px}}
 @media(prefers-reduced-motion:reduce){.fan li,.fcard,.fpic,.fpic img,.fpic h3,.fline,.fline.on,.fsay,.fdots i{transition:none}}
+
+/* ===== Teal, grey and black, with glass cards (Dec 27) =========================
+   Every section is a black, grey or teal band, chosen so neighbours always differ.
+   Glass = --g with a --gb edge. Phones have no hexagons behind the cards, so cards skip the blur there: it looks the same and scrolls smoother. */
+:root{--g:#ffffff17;--gb:#ffffff47;--gsh:0 24px 44px -24px #000c,inset 0 1px 0 #ffffff59;--blur:blur(16px) saturate(1.5);
+--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 1800'%3E%3Cpolygon points='370,10 517,95 517,265 370,350 223,265 223,95' fill='%237d8b93' stroke='%237d8b93' stroke-width='3' stroke-linejoin='round' opacity='0.36'/%3E%3Cpolygon points='235,260 296,295 296,365 235,400 174,365 174,295' fill='none' stroke='%230e857e' stroke-width='3' stroke-linejoin='round' opacity='0.5'/%3E%3Cpolygon points='350,720 506,810 506,990 350,1080 194,990 194,810' fill='%230e857e' stroke='%230e857e' stroke-width='3' stroke-linejoin='round' opacity='0.3'/%3E%3Cpolygon points='200,980 261,1015 261,1085 200,1120 139,1085 139,1015' fill='none' stroke='%237d8b93' stroke-width='3' stroke-linejoin='round' opacity='0.8'/%3E%3Cpolygon points='385,1480 489,1540 489,1660 385,1720 281,1660 281,1540' fill='%237d8b93' stroke='%237d8b93' stroke-width='3' stroke-linejoin='round' opacity='0.3'/%3E%3C/svg%3E");
+--black:radial-gradient(46% 80% at 0% 20%,#0e857e80,transparent 70%),radial-gradient(40% 70% at 100% 90%,#5f6d7580,transparent 70%),#0b0e10;
+--grey:radial-gradient(44% 80% at 100% 10%,#14a09652,transparent 70%),radial-gradient(40% 80% at 0% 100%,#0b0e1099,transparent 70%),linear-gradient(135deg,#3a4349,#2c3439);
+--teal:radial-gradient(42% 62% at 94% 18%,#17a39942,transparent 70%),radial-gradient(40% 60% at 5% 95%,#0b0e1080,transparent 70%),linear-gradient(135deg,#07413e,#0a5d58 55%,#073b3f)}
+body{background:#0b0e10}
+main>.band:not(.hero,.phero,.ctaband,.pl){position:relative;isolation:isolate;overflow:clip;background:var(--black)}
+main>.band:not(.hero,.phero,.ctaband,.pl)::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--hex) right -60px/420px 1800px no-repeat}
+main>.band.services:not(.how){background:var(--teal)}
+main>.band.services+.services:not(.how),main>.band:is(.awards,.brands,.light,.nri,#services):not(.pl){background:var(--grey)}
+.ctaband{background:linear-gradient(120deg,#084f4b,#0b6f6a 60%,#0d7a73)}
+.services:not(.how)+.ctaband{background:linear-gradient(120deg,#2c3439,#3a4349)}
+.services+.services:not(.how)+.ctaband{background:linear-gradient(120deg,#084f4b,#0b6f6a 60%,#0d7a73)}
+.ctaband p{opacity:1}
+.ctaband .btn{background:#ffffffeb}
+.ctaband .btn.ghost{background:#00000026}
+.pl{border-block:2px solid #17a399}
+footer{background:#08090a;border-top:1px solid #ffffff1f}
+
+/* menu: the blur sits on a layer of its own, and the header has no view-transition-name, so the dropdown can blur the page too */
+header,header.scrolled{view-transition-name:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:#1b2024c7;border-bottom:1px solid #ffffff24;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+@media(min-width:861px){.sub{min-width:250px;background:#ffffffd9;border:1px solid #ffffffd9;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}}
+
+/* glass cards */
+.svc,.services .svc,.big,.tcard,.faq details,.job,.mv article,.steps li,.steps li:first-child,.checks li,.nri .checks li,.facts,.fmsg,.tile,.callout,.quote,.map{background:var(--g);border:1px solid var(--gb);box-shadow:var(--gsh)}
+.svc,.big,.tcard,.mv article,.steps li,.fmsg,.quote,.callout,.job,.facts,.checks li,.tile,.faq details{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.callout{border-left:4px solid var(--gold)}
+.callout p,.nri .lede{color:var(--soft)}
+.fmsg{border-top:4px solid var(--acc)}
+.fmsg blockquote{background:#0000002e}
+.facts div{background:none}
+.facts{gap:0}
+.facts div+div{border-top:1px solid #ffffff2e}
+.steps{gap:16px}
+.steps li,.steps li:first-child{padding:18px;border-radius:14px;overflow:hidden}
+.steps li::before,.big::before{top:0;background:linear-gradient(90deg,#0e857e,#5cd6cb)}
+.svc svg{background:#ffffff26}
+.svc .ph + svg{color:#0b6f6a;background:#fff}
+.brand-t{background:#fff;border-color:#fff}
+.banks span{color:#f0cc66}
+.stars{color:#f3c74b}
+.sbtn,.ghost2,.awards .btn.sec{color:#a6f1ea;border-color:#5cc9c0}
+.gbtn{background:#fff;color:#14161c}
+.faq a{color:var(--acc-ink)}
+.ttl{color:#a6f1ea}
+.details dt::before,.mv h3::before,.faq summary::before,.job .by::before{color:#5cd6cb}
+
+/* awards: the award itself stays on a bright card */
+.awards{color-scheme:dark}
+.acard{color-scheme:light;--ink:#14161c;--soft:#383e47;--acc-ink:#08544f;--gold-ink:#7d5c08;color:var(--ink);background:#fffaf0}
+.adots button::before{background:#cdbb84}
+.adots button[aria-current]::before{background:#f0cc66}
+
+/* enquiry form: see-through glass over the banner photo, solid white boxes to type in */
+form.lux{color:#fff;background:linear-gradient(165deg,#ffffff2b,#ffffff14);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 40px 80px -30px #000c,inset 0 0 0 1px #ffffff59}
+form.lux input,form.lux select,form.lux textarea{background:#ffffffeb;border-color:#fff}
+form.lux label,form.lux .check span,.fcall,.fhead h2{color:#fff}
+.fhead .eyebrow{color:#f6dc8a}
+form.lux label[for]:not(.check)::before,.fcall::before{color:#7fe0d7}
+.fcall a{color:#9af0e7}
+form.lux .btn{background:linear-gradient(120deg,#084f4b,#0b6f6a 50%,#0e857e)}
+/* the send icon sits beside the label (a leftover shine effect had pushed it into the corner) */
+form.lux .btn.pri::after{position:static;transform:none;background:currentColor}
+form.lux #status.ok{color:#8ff0b5}
+form.lux #status.err{color:#ffd0c9}
+
+@media(max-width:760px){
+  :root{--blur:none}
+  main>.band:not(.hero,.phero,.ctaband,.pl)::after{display:none}
+  .steps{gap:12px}
+  .steps li,.steps li:first-child{padding:14px}
+}
+/* no blur support: solid panels instead */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header::before{background:#1b2024}
+  .sub{background:#fff}
+  form.lux{background:#2b3a3d}
+}
