@@ -1,5 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181b);--ink:light-dark(#14161c,#eef0f3);--soft:light-dark(#5a5f6b,#a7adb8);--line:light-dark(#e2e4e6,#2b3036);--deep:light-dark(#22262b,#111315);--acc:#0e857e;--acc-ink:light-dark(#0b6f6a,#4fd1c5);--card:light-dark(#f3f4f4,#1d2125);--gold:#d4a62a;--gold-ink:light-dark(#8f6b0e,#e6bf55)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#20272b;--ink:#fff;--soft:#f3fbfa;--line:#ffffff33;--deep:#111315;--acc:#0e857e;--acc-ink:#8ceae1;--card:#ffffff17;--gold:#d4a62a;--gold-ink:#f0cc66}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -689,7 +688,7 @@ form.lux #status{min-height:0;margin:0}form.lux #status:empty{display:none}
   .tnone span{font-size:16px}
   .tile.sample .tnone span{font-size:10px;letter-spacing:.08em}
   /* brands */
-  .brand-t{width:176px;height:98px;padding:12px 16px}
+  .brand-t{width:140px;height:78px;padding:10px 12px;border-radius:13px}
   .brand-t:has(img){padding:6px}
   .bn{font-size:22px}
   .mset{gap:12px;padding-right:12px}
@@ -776,10 +775,6 @@ form.lux.flash{animation:luxFlash 1.2s var(--ease)}
 /* ---- tighter section rhythm (Dec 21) ---- */
 .band{padding-block:clamp(36px,4.2vw,60px)}
 .phero.withform{padding-block:clamp(32px,4vw,52px)}
-/* back-to-back sections on the same background read as one gap, not two */
-.services.band+.services.band,
-.brands.band+.reviews.band,
-.band:not(.hero,.phero,.services,.awards,.ctaband,.nri,.light,.reviews)+.band:not(.hero,.phero,.services,.awards,.ctaband,.nri,.light,.reviews,footer){padding-top:0}
 .founder.solo{margin-top:28px}
 .vh{margin-top:32px}
 @media(max-width:760px){
@@ -850,10 +845,11 @@ footer .copy{padding-top:12px}
 .pl .plh{position:relative;gap:6px}
 .pl .plh span{font-size:28px}
 /* beam of light from the lamp in the logo */
-.plbeam{position:absolute;z-index:-1;left:calc(.658*min(340px,80%));top:8px;width:0;height:0;pointer-events:none}
-.plbeam::before,.plbeam::after{content:"";position:absolute}
-.plbeam::before{left:-1400px;top:-1400px;width:2800px;height:2800px;background:conic-gradient(from 74deg,#ffc94f00 0deg,#ffc94f8c 9deg,#ffc94fa6 16deg,#ffc94f8c 23deg,#ffc94f00 32deg);-webkit-mask:radial-gradient(circle,#000 0,#000a 420px,transparent 1350px);mask:radial-gradient(circle,#000 0,#000a 420px,transparent 1350px);transform:rotate(9deg)}
-.plbeam::after{left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffb52e99,#ffcf5c40 40%,transparent 70%)}
+.pl .plh{--lw:min(340px,80%)}
+.plbeam{position:absolute;z-index:-1;left:0;top:0;width:var(--lw);aspect-ratio:740/145;mix-blend-mode:screen;pointer-events:none}
+.plbeam::before,.plbeam::after{content:"";position:absolute;left:65.9%;top:8.5%}
+.plbeam::before{width:1100px;height:560px;margin-top:-280px;background:url(img/lamp-beam.webp) 0 50%/100% 100% no-repeat;transform-origin:0 50%;transform:rotate(-2deg)}
+.plbeam::after{width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(closest-side,#fffaf0 0,#fff0cbe6 5%,#ffd884a6 10%,#ffbf5e66 18%,#ffaa4038 32%,#ff983018 55%,transparent)}
 /* topics joined by a line of light */
 .pltopics{list-style:none;margin:16px 0 0;padding:0;display:grid}
 .pltopics li{position:relative;padding-left:56px;font-size:14px;line-height:1.4;color:var(--soft);min-height:46px;padding-bottom:12px}
@@ -909,8 +905,8 @@ footer .copy{padding-top:12px}
   .plbeam::before{animation:plsway 11s ease-in-out infinite alternate}
   .plbeam::after{animation:plpulse 4s ease-in-out infinite alternate}
 }
-@keyframes plsway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-@keyframes plpulse{from{opacity:.65;transform:scale(.9)}to{opacity:1;transform:scale(1.1)}}
+@keyframes plsway{from{transform:rotate(-6deg)}to{transform:rotate(5deg)}}
+@keyframes plpulse{from{opacity:.86;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
 @media(prefers-reduced-motion:reduce){.plpic img,.plglow img,.plgo,.plth{transition:none}.plpic img{transform:none}.plplay:hover .plpic::after{transition:none;transform:translateX(-110%)}}
 @media(max-width:1020px){
   .plgrid{grid-template:"head" auto "show" auto "cta" auto "topics" auto/minmax(0,1fr)}
@@ -921,13 +917,17 @@ footer .copy{padding-top:12px}
 }
 @media(max-width:760px){
   .plhead .lede{font-size:16px}
+  .pl .plh{--lw:min(260px,85%)}
+  .plbeam::before{width:620px;height:316px;margin-top:-158px}
+  .plbeam::after{width:210px;height:210px;margin:-105px}
   .plshow{margin-top:22px}
   .plplay{border-radius:16px}
-  .plcap{height:58px;font-size:20px;padding:0 122px 0 14px}
-  .plgo{width:56px;height:56px;right:14px;bottom:26px}
-  .plgo::before{left:22px;top:17px;border-width:11px 0 11px 17px}
-  .plhold{right:76px;bottom:7px}
-  .plstrip,.plstrip[data-n]{grid-auto-columns:42%;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);scroll-snap-type:x proximity}
+  .plstage{width:82%;margin-inline:auto} /* smaller video tile, centred (Mani) */
+  .plcap{height:50px;font-size:17px;padding:0 100px 0 12px}
+  .plgo{width:46px;height:46px;right:12px;bottom:22px}
+  .plgo::before{left:18px;top:14px;border-width:9px 0 9px 14px}
+  .plhold{right:59px;bottom:3px}
+  .plstrip,.plstrip[data-n]{grid-auto-columns:36%;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);scroll-snap-type:x proximity}
   .plstrip[data-n="2"]{grid-auto-columns:calc(50% - 6px)}
   .plstrip[data-n="2"] .plthumb{display:block}
   .plthumb{scroll-snap-align:center}
@@ -941,8 +941,6 @@ footer .copy{padding-top:12px}
 .pl .plh img{filter:drop-shadow(0 1px 5px #06222499)}
 .pl .plh span{color:#fff}
 .pl .plh span::before{-webkit-mask:none;mask:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 17'%3E%3Crect width='24' height='17' rx='4' fill='%23e23434'/%3E%3Cpath d='M9.5 4.5v8l6.5-4z' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
-.plbeam::before{background:conic-gradient(from 72deg,#ffd97200 0deg,#ffd97288 9deg,#ffe7a6c4 18deg,#ffd97288 27deg,#ffd97200 36deg);mix-blend-mode:screen}
-.plbeam::after{left:-130px;top:-130px;width:260px;height:260px;background:radial-gradient(circle,#fff1c4 0,#ffc24fcc 9%,#ffb52e66 30%,transparent 70%)}
 .pltopics li::before{background:linear-gradient(150deg,#19b8ad,#0e857e)}
 .pltopics strong{color:#ffe3a0}
 .plglow{opacity:.7}
@@ -1015,3 +1013,88 @@ footer .copy{padding-top:12px}
 }
 @keyframes fsay{from{translate:0 3px}to{translate:0 -5px}}
 @media(prefers-reduced-motion:reduce){.fan li,.fcard,.fpic,.fpic img,.fpic h3,.fline,.fline.on,.fsay,.fdots i{transition:none}}
+
+/* ===== Teal, grey and black, with glass cards (Dec 27) =========================
+   Every section is a black, grey or teal band, chosen so neighbours always differ.
+   Glass = --g with a --gb edge. Phones have no hexagons behind the cards, so cards skip the blur there: it looks the same and scrolls smoother. */
+:root{--g:#ffffff17;--gb:#ffffff47;--gsh:0 24px 44px -24px #000c,inset 0 1px 0 #ffffff59;--blur:blur(16px) saturate(1.5);
+--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 1800'%3E%3Cpolygon points='370,10 517,95 517,265 370,350 223,265 223,95' fill='%237d8b93' stroke='%237d8b93' stroke-width='3' stroke-linejoin='round' opacity='0.36'/%3E%3Cpolygon points='235,260 296,295 296,365 235,400 174,365 174,295' fill='none' stroke='%230e857e' stroke-width='3' stroke-linejoin='round' opacity='0.5'/%3E%3Cpolygon points='350,720 506,810 506,990 350,1080 194,990 194,810' fill='%230e857e' stroke='%230e857e' stroke-width='3' stroke-linejoin='round' opacity='0.3'/%3E%3Cpolygon points='200,980 261,1015 261,1085 200,1120 139,1085 139,1015' fill='none' stroke='%237d8b93' stroke-width='3' stroke-linejoin='round' opacity='0.8'/%3E%3Cpolygon points='385,1480 489,1540 489,1660 385,1720 281,1660 281,1540' fill='%237d8b93' stroke='%237d8b93' stroke-width='3' stroke-linejoin='round' opacity='0.3'/%3E%3C/svg%3E");
+--black:radial-gradient(46% 80% at 0% 20%,#0e857e80,transparent 70%),radial-gradient(40% 70% at 100% 90%,#5f6d7580,transparent 70%),#0b0e10;
+--grey:radial-gradient(44% 80% at 100% 10%,#14a09652,transparent 70%),radial-gradient(40% 80% at 0% 100%,#0b0e1099,transparent 70%),linear-gradient(135deg,#3a4349,#2c3439);
+--teal:radial-gradient(42% 62% at 94% 18%,#17a39942,transparent 70%),radial-gradient(40% 60% at 5% 95%,#0b0e1080,transparent 70%),linear-gradient(135deg,#07413e,#0a5d58 55%,#073b3f)}
+body{background:#0b0e10}
+main>.band:not(.hero,.phero,.ctaband,.pl){position:relative;isolation:isolate;overflow:clip;background:var(--black)}
+main>.band:not(.hero,.phero,.ctaband,.pl)::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--hex) right -60px/420px 1800px no-repeat}
+main>.band.services:not(.how){background:var(--teal)}
+main>.band.services+.services:not(.how),main>.band:is(.awards,.brands,.light,.nri,#services):not(.pl){background:var(--grey)}
+.ctaband{background:linear-gradient(120deg,#084f4b,#0b6f6a 60%,#0d7a73)}
+.services:not(.how)+.ctaband{background:linear-gradient(120deg,#2c3439,#3a4349)}
+.services+.services:not(.how)+.ctaband{background:linear-gradient(120deg,#084f4b,#0b6f6a 60%,#0d7a73)}
+.ctaband p{opacity:1}
+.ctaband .btn{background:#ffffffeb}
+.ctaband .btn.ghost{background:#00000026}
+.pl{border-block:2px solid #17a399}
+footer{background:#08090a;border-top:1px solid #ffffff1f}
+
+/* menu: the blur sits on a layer of its own, and the header has no view-transition-name, so the dropdown can blur the page too */
+header,header.scrolled{view-transition-name:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:#1b2024c7;border-bottom:1px solid #ffffff24;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+@media(min-width:861px){.sub{min-width:250px;background:#ffffffd9;border:1px solid #ffffffd9;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}}
+
+/* glass cards */
+.svc,.services .svc,.big,.tcard,.faq details,.job,.mv article,.steps li,.steps li:first-child,.checks li,.nri .checks li,.facts,.fmsg,.tile,.callout,.quote,.map{background:var(--g);border:1px solid var(--gb);box-shadow:var(--gsh)}
+.svc,.big,.tcard,.mv article,.steps li,.fmsg,.quote,.callout,.job,.facts,.checks li,.faq details{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.callout{border-left:4px solid var(--gold)}
+.callout p,.nri .lede{color:var(--soft)}
+.fmsg{border-top:4px solid var(--acc)}
+.fmsg blockquote{background:#0000002e}
+.facts div{background:none}
+.facts{gap:0}
+.facts div+div{border-top:1px solid #ffffff2e}
+.steps{gap:16px}
+.steps li,.steps li:first-child{padding:18px;border-radius:14px;overflow:hidden}
+.steps li::before,.big::before{top:0;background:linear-gradient(90deg,#0e857e,#5cd6cb)}
+.svc svg{background:#ffffff26}
+.svc .ph + svg{color:#0b6f6a;background:#fff}
+.brand-t{background:#fff;border-color:#fff}
+.banks span{color:#f0cc66}
+.stars{color:#f3c74b}
+.sbtn,.ghost2,.awards .btn.sec{color:#a6f1ea;border-color:#5cc9c0}
+.gbtn{background:#fff;color:#14161c}
+.faq a{color:var(--acc-ink)}
+/* team names sit on black (Mani) */
+.tile{background:#0b0e10}
+.ttl{color:#a6f1ea}
+.details dt::before,.mv h3::before,.faq summary::before,.job .by::before{color:#5cd6cb}
+
+/* awards: the award itself stays on a bright card */
+.awards{color-scheme:dark}
+.acard{color-scheme:light;--ink:#14161c;--soft:#383e47;--acc-ink:#08544f;--gold-ink:#7d5c08;color:var(--ink);background:#fffaf0}
+.adots button::before{background:#cdbb84}
+.adots button[aria-current]::before{background:#f0cc66}
+
+/* enquiry form: see-through glass over the banner photo, solid white boxes to type in */
+form.lux{color:#fff;background:linear-gradient(165deg,#ffffff2b,#ffffff14);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 40px 80px -30px #000c,inset 0 0 0 1px #ffffff59}
+form.lux input,form.lux select,form.lux textarea{background:#ffffffeb;border-color:#fff}
+form.lux label,form.lux .check span,.fcall,.fhead h2{color:#fff}
+.fhead .eyebrow{color:#f6dc8a}
+form.lux label[for]:not(.check)::before,.fcall::before{color:#7fe0d7}
+.fcall a{color:#9af0e7}
+form.lux .btn{background:linear-gradient(120deg,#084f4b,#0b6f6a 50%,#0e857e)}
+/* the send icon sits beside the label (a leftover shine effect had pushed it into the corner) */
+form.lux .btn.pri::after{position:static;transform:none;background:currentColor}
+form.lux #status.ok{color:#8ff0b5}
+form.lux #status.err{color:#ffd0c9}
+
+@media(max-width:760px){
+  :root{--blur:none}
+  main>.band:not(.hero,.phero,.ctaband,.pl)::after{display:none}
+  .steps{gap:12px}
+  .steps li,.steps li:first-child{padding:14px}
+}
+/* no blur support: solid panels instead */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header::before{background:#1b2024}
+  .sub{background:#fff}
+  form.lux{background:#2b3a3d}
+}
