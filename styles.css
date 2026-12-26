@@ -1027,6 +1027,10 @@ main>.band:not(.hero,.phero,.ctaband,.pl){position:relative;isolation:isolate;ov
 main>.band:not(.hero,.phero,.ctaband,.pl)::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--hex) right -60px/420px 1800px no-repeat}
 main>.band.services:not(.how){background:var(--teal)}
 main>.band.services+.services:not(.how),main>.band:is(.awards,.brands,.light,.nri,#services):not(.pl){background:var(--grey)}
+/* photo behind a section: add class "photo" and style="--wall:url('img/photos/NAME-wide.webp')". The teal tint keeps text readable; the hexagons step aside for the photo. */
+main>.band.photo.photo.photo{--tint:linear-gradient(100deg,#06302ee6 0%,#07413ebf 45%,#0a5d5880 100%);background:var(--tint),var(--wall) center/cover no-repeat,#07413e}
+main>.band.photo.photo.photo::after{display:none}
+@media(max-width:760px){main>.band.photo.photo.photo{--tint:linear-gradient(#06302ed9,#07413ebf)}}
 .ctaband{background:linear-gradient(120deg,#084f4b,#0b6f6a 60%,#0d7a73)}
 .services:not(.how)+.ctaband{background:linear-gradient(120deg,#2c3439,#3a4349)}
 .services+.services:not(.how)+.ctaband{background:linear-gradient(120deg,#084f4b,#0b6f6a 60%,#0d7a73)}
