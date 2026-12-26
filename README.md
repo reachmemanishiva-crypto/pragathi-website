@@ -128,7 +128,7 @@ Smooth scrolling uses Lenis (MIT licence), included as `vendor/lenis.min.js`. Vi
 
 ## Floating reels (Home banner)
 
-The first four `reels` in `videos.json` (YouTube Shorts, edited in the admin under Property Light videos) float beside the headline in the Home banner. On wide screens the front one shows a still while YouTube starts, plays about 14 seconds muted, then the next one takes over. Phones and tablets show changing still frames instead, and visitors who ask for reduced motion see still cards. A click opens the reel with sound.
+The first four `reels` in `videos.json` (YouTube Shorts, edited in the admin under Property Light videos) float in phone frames beside the headline in the Home banner. On wide screens the front one shows a still while YouTube starts, plays about 14 seconds muted, then the next one takes over. Phones and tablets show changing still frames instead, and visitors who ask for reduced motion see still cards. The speaker button on the front phone turns its sound on, and a click opens the reel large with sound.
 
 - Time per reel: `HERO_CLIP_SECONDS` in `app.js`.
 - To remove the cards, delete the `<div class="hv" id="heroVideos" ...>` line and the `hvon` class from the banner in `index.html`.
