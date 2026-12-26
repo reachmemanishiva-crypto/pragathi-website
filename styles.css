@@ -798,7 +798,7 @@ footer .copy{padding-top:12px}
 .callout{margin-top:18px}
 /* home hero */
 .hero{padding-top:clamp(24px,3.5vw,48px)}
-.hero h1{margin-bottom:14px}
+.hero h1{margin-bottom:26px}
 .hero .lede{margin-bottom:22px}
 .hero .copy{padding-bottom:clamp(28px,4vw,56px)}
 .hero-photo{margin-bottom:clamp(28px,4vw,56px)}
