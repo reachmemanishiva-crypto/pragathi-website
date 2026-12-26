@@ -99,6 +99,16 @@ collections:
             fields:
               - { name: title, label: Title, widget: string }
               - { name: id, label: "YouTube video ID", widget: string, hint: "The 11 characters after watch?v= in the video link, or after youtu.be/" }
+          - name: reels
+            label: Reels in the Home banner
+            label_singular: Reel
+            widget: list
+            required: false
+            hint: "Tall videos (YouTube Shorts) that float beside the headline. The first four are used. With none, the banner shows text only."
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Short title, widget: string }
+              - { name: id, label: "YouTube Short ID", widget: string, hint: "The 11 characters after /shorts/ in the link" }
 
       - name: jobs
         label: Job openings

@@ -481,12 +481,13 @@ const videoShow = rows => {
   vidEl.classList.add("auto", "away");
   new IntersectionObserver(es => vidEl.classList.toggle("away", !es[es.length - 1].isIntersecting), { threshold: 0.35 }).observe(vidEl);
 };
-const videoRows = vidEl ? fetch("videos.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
-  const rows = listOf(d).filter(v => v && v.title && ytId(v.id));
+const videoData = vidEl ? fetch("videos.json", { cache: "no-cache" }).then(r => r.json()) : null;
+const playable = list => {
+  const rows = (Array.isArray(list) ? list : []).filter(v => v && v.title && ytId(v.id));
   if (!rows.length) throw new Error("no videos");
   return rows;
-}) : null;
-if (vidEl) videoRows.then(videoShow).catch(() => { vidEl.innerHTML = '<p class="aempty">Videos will be added soon.</p>'; });
+};
+if (vidEl) videoData.then(d => videoShow(playable(listOf(d)))).catch(() => { vidEl.innerHTML = '<p class="aempty">Videos will be added soon.</p>'; });
 if (vidEl) {
   const vb = document.createElement("dialog");
   vb.className = "lb vlb";
@@ -505,6 +506,7 @@ if (vidEl) {
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     vb.querySelector(".vframe").replaceChildren(f);
+    vb.classList.toggle("tall", !!e.target.closest(".hv")); // the banner reels are tall videos
     busy(true);
     try { vb.showModal(); } catch { vb.setAttribute("open", ""); }
   };
@@ -512,14 +514,14 @@ if (vidEl) {
   if (heroV) heroV.addEventListener("click", openVideo);
 }
 
-// ---- Floating videos in the Home banner ---------------------------------
-// The first four videos from videos.json float beside the headline. One at a time comes to
-// the front and plays muted (wide screens only); the others, and every card on a phone, turn
-// through still frames of their video. A click opens the video with sound.
+// ---- Floating reels in the Home banner -----------------------------------
+// The first four "reels" (YouTube Shorts) in videos.json float beside the headline. One at a
+// time comes to the front and plays muted (wide screens only); the others, and every card on a
+// phone, turn through still frames of their video. A click opens the reel with sound.
 // To remove the whole thing, delete the #heroVideos line in index.html.
 // YouTube lays its title and buttons over a video for the first seconds of play, so the still
 // frames stay up for HERO_SETTLE_MS before the moving picture fades in.
-const HERO_CLIP_SECONDS = 19, HERO_CLIP_START = 15, HERO_SETTLE_MS = 4800;
+const HERO_CLIP_SECONDS = 19, HERO_SETTLE_MS = 4800;
 const heroVideos = (box, rows) => {
   rows = rows.slice(0, 4);
   const n = rows.length, moving = !reduce;
@@ -527,11 +529,21 @@ const heroVideos = (box, rows) => {
   box.innerHTML = `<div class="hvs">
     ${rows.map(v => `<button type="button" class="hvc" data-id="${v.id}" data-t="${esc(v.title)}" aria-label="Play video: ${esc(v.title)}"><span class="hvi"><span class="hvf">${(moving ? [1, 2, 3] : [1]).map(k => frame(v.id, k)).join("")}</span><i class="hvhex" aria-hidden="true"></i></span></button>`).join("")}
     <div class="hvp" aria-hidden="true"><div></div></div>
-    <div class="hvbar"><button type="button" class="hvt"><i class="hvhex" aria-hidden="true"></i><span><strong></strong><small>Watch with sound</small></span></button>${moving ? '<button type="button" class="hvhold" aria-label="Pause the moving videos"></button>' : ""}</div>
+    <div class="hvbar"><button type="button" class="hvt"><span><strong></strong><small>Watch with sound</small></span></button>${moving ? '<button type="button" class="hvhold" aria-label="Pause the moving videos"></button>' : ""}</div>
   </div>`;
   const cards = [...box.querySelectorAll(".hvc")], title = box.querySelector(".hvt"), hold = box.querySelector(".hvhold");
   let at = 0, shown = 0, since = 0, player = null, ready = false;
+  const wide = matchMedia("(min-width: 1081px)");
+  // The front reel is large on a wide screen, so it and the next one get a sharp first picture.
+  const sharpen = i => {
+    const im = cards[i].querySelector("img"), big = new Image();
+    if (!wide.matches || im.dataset.big || navigator.connection?.saveData) return;
+    im.dataset.big = 1;
+    big.onload = () => { if (big.naturalWidth > 200) im.src = big.src; };
+    big.src = `https://img.youtube.com/vi/${rows[i].id}/oar1.jpg`;
+  };
   const place = () => {
+    sharpen(at); setTimeout(() => sharpen((at + 1) % n), 6000);
     cards.forEach((c, i) => c.dataset.slot = (i - at + n) % n);
     const v = rows[at];
     title.dataset.id = v.id; title.dataset.t = v.title;
@@ -543,26 +555,24 @@ const heroVideos = (box, rows) => {
   if (!moving) return;
 
   // ---- the one muted player, shown over the front card only while it is really playing
-  const cue = () => { if (ready) player.loadVideoById({ videoId: rows[at].id, startSeconds: HERO_CLIP_START }); };
+  const cue = () => { if (ready) player.loadVideoById({ videoId: rows[at].id, startSeconds: 0 }); };
   const next = () => {
     shown = 0; since = 0;
     box.classList.remove("live");
     at = (at + 1) % n; place(); cue();
   };
-  const wide = matchMedia("(min-width: 1081px)");
   const loadPlayer = () => {
     if (player || !wide.matches || navigator.connection?.saveData) return;
     player = true;
     window.onYouTubeIframeAPIReady = () => {
       player = new window.YT.Player(box.querySelector(".hvp > div"), {
         host: "https://www.youtube-nocookie.com", videoId: rows[at].id,
-        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, iv_load_policy: 3, start: HERO_CLIP_START, origin: location.origin },
+        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, iv_load_policy: 3, origin: location.origin },
         events: {
           onReady: () => { ready = true; player.mute(); player.getIframe().tabIndex = -1; if (player.getVideoData?.().video_id !== rows[at].id) cue(); },
           onStateChange: e => {
             if (e.data === 1) player.unloadModule?.("captions");   // muted players may switch captions on, over the picture
             if (e.data === 0) { n > 1 ? next() : cue(); }           // reached the end
-            if (e.data === 1 && player.getDuration() < HERO_CLIP_START + 5 && player.getCurrentTime() > 5) player.seekTo(0);
           },
           onError: () => box.classList.remove("live")               // the still frames carry on
         }
@@ -606,7 +616,8 @@ const heroVideos = (box, rows) => {
     box.style.setProperty("--py", (0.5 - e.clientY / innerHeight).toFixed(3));
   }, { passive: true });
 };
-if ($("heroVideos")) videoRows.then(rows => {
+if ($("heroVideos")) videoData.then(d => {
+  const rows = playable(d.reels);
   // Wait until the page itself has finished loading, so the banner text and photo come first.
   const start = () => (window.requestIdleCallback || setTimeout)(() => heroVideos($("heroVideos"), rows), { timeout: 1500 });
   document.readyState === "complete" ? start() : addEventListener("load", start, { once: true });

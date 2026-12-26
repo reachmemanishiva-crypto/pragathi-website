@@ -126,11 +126,11 @@ and set `const HERO_WALLPAPER = "img/hero-wallpaper.jpg";` near the top of `app.
 
 Smooth scrolling uses Lenis (MIT licence), included as `vendor/lenis.min.js`. Visitors who turn on "reduce motion" on their device get normal scrolling and no animations.
 
-## Floating videos (Home banner)
+## Floating reels (Home banner)
 
-The first four videos in `videos.json` also float beside the headline in the Home banner. On wide screens the front card shows still frames for a few seconds while YouTube starts, plays about 14 seconds of its video, muted, then the next one takes over. Phones and tablets show changing still frames instead, and visitors who ask for reduced motion see still cards. A click opens the full video with sound.
+The first four `reels` in `videos.json` (YouTube Shorts, edited in the admin under Property Light videos) float beside the headline in the Home banner. On wide screens the front one shows a still while YouTube starts, plays about 14 seconds muted, then the next one takes over. Phones and tablets show changing still frames instead, and visitors who ask for reduced motion see still cards. A click opens the reel with sound.
 
-- Clip length and starting point: `HERO_CLIP_SECONDS` and `HERO_CLIP_START` in `app.js`.
+- Time per reel: `HERO_CLIP_SECONDS` in `app.js`.
 - To remove the cards, delete the `<div class="hv" id="heroVideos" ...>` line and the `hvon` class from the banner in `index.html`.
 
 ## Property Light videos (Home page)
