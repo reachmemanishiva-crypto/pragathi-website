@@ -4,3 +4,12 @@
 # Keep the test address out of search results; only the real domain should be listed.
 https://:project.:account.workers.dev/*
   X-Robots-Tag: noindex
+
+# Let browsers keep pictures and the scroll library instead of downloading them on every visit.
+# Uploads get one day, so a photo replaced in the admin under the same name shows within a day.
+/img/photos/*
+  Cache-Control: public, max-age=2592000
+/vendor/*
+  Cache-Control: public, max-age=2592000
+/img/uploads/*
+  Cache-Control: public, max-age=86400
