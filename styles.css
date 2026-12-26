@@ -753,6 +753,8 @@ form.lux.flash{animation:luxFlash 1.2s var(--ease)}
 .svc .ph{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;margin:-24px -24px 0;background:light-dark(#e2f4f2,#0f2e2c);transition:transform .7s var(--ease),filter .4s}
 .svc .ph + svg{position:relative;z-index:1;margin-top:-30px;background:light-dark(#fff,#14191c);box-shadow:0 8px 20px light-dark(#14161c1f,#0008)}
 .svc:hover .ph{transform:scale(1.05);filter:saturate(1.1)}
+/* shorter photos for grids of several service cards: <div class="grid slim"> */
+@media(min-width:761px){.slim .svc .ph{aspect-ratio:2/1}}
 .big{--pad:clamp(24px,3vw,36px);padding:var(--pad)}
 .big .ph{display:block;width:calc(100% + 2*var(--pad));max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 6px;background:light-dark(#e2f4f2,#0f2e2c);transition:transform .8s var(--ease)}
 .big:hover .ph{transform:scale(1.04)}
