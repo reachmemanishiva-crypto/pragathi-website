@@ -20,7 +20,7 @@ collections:
         file: site.json
         fields:
           - { name: home_banner, label: "Home page banner image", widget: image, required: false, hint: "Wide photo, at least 1920 x 1080. The animated hexagons play over it." }
-          - { name: page_banner, label: "Inner pages banner image", widget: image, required: false, hint: "Used behind the title banner on About, Services, Careers and Contact." }
+          - { name: page_banner, label: "Inner pages banner image", widget: image, required: false, hint: "Used behind the title banner on pages without their own photo (About)." }
           - { name: youtube_channel, label: "Property Light YouTube channel link", widget: string, required: false, hint: "For example https://www.youtube.com/@yourchannel" }
           - { name: google_reviews_url, label: "Google reviews link", widget: string, required: false, hint: "Your Google Maps business link (opens when visitors click Read our Google reviews)." }
           - { name: google_write_review_url, label: "Google 'write a review' link", widget: string, required: false, hint: "From Google Business Profile > Ask for reviews > copy link. Empty = uses the reviews link." }
