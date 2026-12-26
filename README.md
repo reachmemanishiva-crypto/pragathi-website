@@ -108,7 +108,8 @@ Each opening gets an Apply button that opens the contact form with "Careers" sel
 
 ## 5. Fill in the placeholders
 
-Search `about.html` and `contact.html` for "to be added" (and the draft mission and vision in `about.html`) and replace: CIN and working hours.
+Search `about.html` and `contact.html` for "to be added" (and the draft mission and vision in `about.html`) and replace: CIN.
+If the working hours change, update them in `contact.html` and in the `openingHoursSpecification` data in the head of `index.html` and `contact.html`.
 The service cards on `property-advisory.html` and `property-management.html` are samples: edit their text in those files.
 
 ## 6. Logo and colours
@@ -154,3 +155,5 @@ The scrolling logo strip comes from `brands.json`. One block per brand:
 ## Photos
 
 Stock photos live in `img/photos/` as WebP (480w and 800w for cards, a 1400w `-wide` version for service-page banners). All are from Unsplash under the free [Unsplash License](https://unsplash.com/license) (commercial use allowed, no attribution required). Source IDs: consult 1600880292203-757bb62b4baf, manage 1560518883-ce09059eeffa, resale 1512917774080-9991f1c4c750, construct 1504307651254-35680f356dfd, finance 1554224155-6726b3ff858f, legal 1450101499163-c8848c66ca85, interior 1618221195710-dd6b41faaea6, towers 1582407947304-fd86f028f716, villa 1564013799919-ab600027ffc6, site 1541888946425-d81bb19240f5, justice 1589829545856-d10d557cf95f, office 1556761175-5973dc0f32e7, contact 1534536281715-e28d76689b4d (wall extended sideways so the telephone sits on the right), citynight 1444723121867-7a241cacace9 (behind "Consultation delivery framework"; add a photo to any section with class `photo` and an inline `--wall`) (view at `https://images.unsplash.com/photo-<id>`). To swap one, replace the file with the same name and size.
+
+The six cards on `property-management.html` use 800 x 400 and 480 x 240 photos from Pexels under the free [Pexels License](https://www.pexels.com/license/), slightly darkened so they match: plot 40234571, keys 30332492, tenant 4308100, dues 8566288, upkeep 8293746, handover 4506243 (view at `https://www.pexels.com/photo/<id>/`). To add photos to another set of service cards, put an `<img class="ph" ...>` first inside each `.svc` card, as on that page, and add `slim` to the grid's class for the shorter photo shape.
