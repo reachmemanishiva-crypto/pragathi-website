@@ -67,8 +67,8 @@ If you later edit the script, use **Deploy → Manage deployments → Edit → N
 ## 3. Add a new award (photo + caption)
 
 1. Put the award photo in `img/awards/`, for example `img/awards/2027-best-proptech.jpg`.
-   Landscape photos work best (4:3 or wider), JPG or WebP, ideally under 500 KB.
-2. Open `awards.json` and add one block. The newest year shows first and gets the large featured card.
+   Any shape works, because the whole photo is always shown. Landscape looks largest. JPG or WebP, ideally under 500 KB.
+2. Open `awards.json` and add one block. Awards show one at a time in a slider, newest year first.
 
 ```json
 {
@@ -80,8 +80,7 @@ If you later edit the script, use **Deploy → Manage deployments → Edit → N
 }
 ```
 
-Separate blocks with a comma. Leave `"photo": ""` to show the gold trophy placeholder until you have a picture.
-Delete the sample blocks (`"sample": true`) once you add real awards.
+Separate blocks with a comma. Leave `"photo": ""` to show a gold trophy until you have a picture.
 Home shows the latest three; About Us shows them all. Clicking any award opens it full size, with arrows to move between awards.
 
 ## 4. Update the team
@@ -108,7 +107,7 @@ Each opening gets an Apply button that opens the contact form with "Careers" sel
 
 ## 5. Fill in the placeholders
 
-Search `about.html` and `contact.html` for "to be added" (and the draft mission and vision in `about.html`) and replace: founding year, headquarters city, CIN, office address, phone, email and working hours.
+Search `about.html` and `contact.html` for "to be added" (and the draft mission and vision in `about.html`) and replace: CIN and working hours.
 The service cards on `property-advisory.html` and `property-management.html` are samples: edit their text in those files.
 
 ## 6. Logo and colours

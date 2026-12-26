@@ -95,7 +95,7 @@ const onScroll = () => {
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-const REVEAL = "main h2, main .lede, main .note, .svc, .big, .steps li, .acard, .member, .tile, .vcard, .job, .facts, .mv article, .details, .checks li, .faq details, .callout, .quote, .fmsg, form, .about p, .ctaband .wrap > *";
+const REVEAL = "main h2, main .lede, main .note, .svc, .big, .steps li, .member, .tile, .vcard, .job, .facts, .mv article, .details, .checks li, .faq details, .callout, .quote, .fmsg, form, .about p, .ctaband .wrap > *";
 let revealer = null;
 if (!reduce && "IntersectionObserver" in window) {
   document.documentElement.classList.add("anim");
@@ -241,19 +241,47 @@ const laurel = `<svg class="laurel" viewBox="0 0 200 160" aria-hidden="true"><de
   </g></svg>`;
 const awardPic = a => safeSrc(a.photo)
   ? `<img src="${esc(a.photo)}" alt="${esc(a.title)}" loading="lazy">`
-  : `<div class="aph-ph">${laurel}<span>Award photo</span></div>`;
+  : `<div class="aph-ph">${laurel}</div>`;
+// The same photo, blurred, fills the space beside a portrait or very wide picture.
+const awardBg = a => safeSrc(a.photo) ? `<img class="aph-bg" src="${esc(a.photo)}" alt="" aria-hidden="true" loading="lazy">` : "";
+// Tidy line breaks for any title typed in the admin: "2025 -2026" stays together as
+// 2025–2026, and "Name - Company" becomes two lines instead of leaving a dash hanging.
+const awardName = t => {
+  const [name, ...rest] = String(t ?? "").trim().split(/\s+[-–—]\s+(?!\d)/);
+  const part = x => esc(x.replace(/(\d)\s*[-–—]\s*(?=\d)/g, "$1–")).replace(/\d+–\d+/g, '<span class="anum">$&</span>');
+  return part(name) + (rest.length ? `<span class="adash"> - </span><span class="atail">${part(rest.join(" - "))}</span>` : "");
+};
 const awardEl = $("awardList");
 let awardRows = [];
+// One award at a time: swipe, arrows, dots or the arrow keys. A single award gets no controls.
+const awardSlider = rows => {
+  if (rows.length < 2) return;
+  const n = rows.length, box = awardEl.parentElement, arrow = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  box.setAttribute("role", "group"); box.setAttribute("aria-roledescription", "carousel"); box.setAttribute("aria-label", "Awards");
+  awardEl.insertAdjacentHTML("afterend", `<button type="button" class="anav aprev" aria-label="Previous award">${arrow("M15 5l-7 7 7 7")}</button><div class="adots">${rows.map((a, i) => `<button type="button" aria-label="Award ${i + 1} of ${n}: ${esc(a.title)}"></button>`).join("")}</div><button type="button" class="anav anext" aria-label="Next award">${arrow("M9 5l7 7-7 7")}</button>`);
+  const dots = [...box.querySelectorAll(".adots button")];
+  let at = 0;
+  const mark = i => { at = i; dots.forEach((d, k) => k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")); };
+  const go = i => { i = (i + n) % n; mark(i); awardEl.scrollTo({ left: i * awardEl.clientWidth, behavior: reduce ? "auto" : "smooth" }); };
+  // Follow swipes once they settle, so the dots don't flicker while an arrow click is still gliding.
+  let settle;
+  awardEl.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(() => mark(Math.min(n - 1, Math.round(awardEl.scrollLeft / awardEl.clientWidth))), 90); }, { passive: true });
+  box.querySelector(".aprev").addEventListener("click", () => go(at - 1));
+  box.querySelector(".anext").addEventListener("click", () => go(at + 1));
+  dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+  box.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(at + (e.key === "ArrowLeft" ? -1 : 1)); } });
+  mark(0);
+};
 load("awards.json", awardEl, (a, i) => `
-  <figure class="acard${i === 0 ? " feat" : ""}" tabindex="0" role="button" aria-label="View ${esc(a.title)}" data-i="${i}">
-    <div class="aph">${awardPic(a)}<span class="ayr">${esc(a.year)}</span></div>
+  <div class="aslide"><figure class="acard" tabindex="0" role="button" aria-label="View ${esc(a.title)}" data-i="${i}">
+    <div class="aph">${awardBg(a)}${awardPic(a)}</div>
     <figcaption>
-      <h3>${esc(a.title)}</h3>
-      <p class="by">${esc(a.by)}</p>
+      <span class="ayr">${esc(a.year)}</span>
+      <h3${String(a.title).length > 40 ? ' class="along"' : ""}>${awardName(a.title)}</h3>
+      ${a.by ? `<p class="by">${esc(a.by)}</p>` : ""}
       ${a.caption || a.note ? `<p class="cap">${esc(a.caption || a.note)}</p>` : ""}
-      ${a.sample ? '<span class="tag">Sample, replace</span>' : ""}
     </figcaption>
-  </figure>`, "Our awards will be listed here soon.", Number(awardEl?.dataset.limit) || 0, rows => { awardRows = rows; });
+  </figure></div>`, "Our awards will be listed here soon.", Number(awardEl?.dataset.limit) || 0, rows => { awardRows = rows; awardSlider(rows); });
 
 if (awardEl) {
   const lb = document.createElement("dialog");
@@ -266,7 +294,7 @@ if (awardEl) {
     const a = awardRows[at];
     lb.querySelector(".lbimg").innerHTML = awardPic(a);
     lb.querySelector(".ayr").textContent = a.year ?? "";
-    lb.querySelector("h3").textContent = a.title ?? "";
+    lb.querySelector("h3").innerHTML = awardName(a.title);
     lb.querySelector(".by").textContent = a.by ?? "";
     lb.querySelector(".cap").textContent = a.caption || a.note || "";
     lb.querySelectorAll(".lbn").forEach(b => b.hidden = awardRows.length < 2);

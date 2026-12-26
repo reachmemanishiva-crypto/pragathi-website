@@ -2,27 +2,66 @@
   "items": [
     {
       "year": 2026,
-      "title": "Emerging Partner - Urbanrise",
-      "by": "Urbanrise Channel Partner Meet",
-      "caption": "Caption for the photo: what the award recognises, where and when it was presented.",
-      "photo": "img/uploads/190959.jpg",
-      "sample": true
+      "title": "Emerging Champion 2025 -2026",
+      "by": "Urbanrise",
+      "caption": "Urbanrise Channel Partner Meet",
+      "photo": "img/uploads/190959.jpg"
     },
     {
-      "year": 2025,
-      "title": "Second award name goes here",
-      "by": "Awarding body or event",
-      "caption": "Caption for the photo: what the award recognises, where and when it was presented.",
-      "photo": "",
-      "sample": true
+      "year": "2026",
+      "title": "Emerging Partner 2025 - 2026",
+      "photo": "img/uploads/1784959522263.jpg",
+      "by": "Radiance",
+      "caption": "Radiance Channel Partner Meet"
     },
     {
-      "year": 2024,
-      "title": "Third award name goes here",
-      "by": "Awarding body or event",
-      "caption": "Caption for the photo: what the award recognises, where and when it was presented.",
-      "photo": "",
-      "sample": true
+      "year": "2026",
+      "title": "Channel Partner Excellence 2025 - 2026",
+      "by": "DAC Developers",
+      "photo": "img/uploads/dac-cpm26-538.jpg",
+      "caption": "DAC Developers CP Meet"
+    },
+    {
+      "year": "2026",
+      "title": "Proud 40",
+      "by": "Casagrand",
+      "caption": "Trip to Thailand",
+      "photo": "img/uploads/fsm-99.jpg.jpeg"
+    },
+    {
+      "year": "2026",
+      "title": "Highest Booking Contribution 2024 - 2025 ",
+      "by": "Casagrand",
+      "caption": "Casagrand Accelerate 2024 - 2025",
+      "photo": "img/uploads/619653141_122156783096740609_7301821652447107396_n.jpg"
+    },
+    {
+      "photo": "img/uploads/img-19636-.jpg",
+      "caption": "Momentum Masters 2023 - 2024",
+      "by": "DAC Developers",
+      "title": "Best Performer 2023 - 2024",
+      "year": "2025"
+    },
+    {
+      "photo": "img/uploads/img-20430-.jpg",
+      "by": "Casagrand",
+      "caption": "Channel Partner Conclave 2023 -2024",
+      "year": "2025",
+      "title": "Best Debutant - Site Visit Contribution 2023 -2024"
+    },
+    {
+      "year": "2024",
+      "photo": "img/uploads/img_20260913_130606.jpg.jpeg",
+      "by": "Casagrand",
+      "caption": "Casagrand Channel Partner Conclave 2022 -2023",
+      "title": "Best Booking Contribution 2022 - 2023"
+    },
+    {
+      "photo": "img/uploads/1763277711956.jpg",
+      "by": "Elephantine",
+      "title": "Best Performer 2024 -2025",
+      "year": "2025",
+      "caption": "Elephantine Enormous Project Launch"
     }
   ]
 }
