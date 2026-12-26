@@ -1,38 +1,24 @@
 {
   "items": [
     {
-      "name": "SBI",
-      "logo": "",
-      "link": "",
-      "sample": true
-    },
-    {
-      "name": "HDFC",
-      "logo": "",
-      "link": "",
-      "sample": true
-    },
-    {
-      "name": "ICICI",
-      "logo": "",
-      "link": "",
-      "sample": true
-    },
-    {
-      "name": "Axis Bank",
-      "logo": "",
-      "link": "",
-      "sample": true
-    },
-    {
-      "name": "LIC HFL",
-      "logo": "",
-      "link": "",
-      "sample": true
-    },
-    {
       "name": "Casagrand",
-      "logo": "img/uploads/192284.jpg"
+      "logo": "img/uploads/casa.jpg"
+    },
+    {
+      "name": "Radiance",
+      "logo": "img/uploads/radi.jpg"
+    },
+    {
+      "name": "Godrej",
+      "logo": "img/uploads/god.jpg"
+    },
+    {
+      "logo": "img/uploads/dac.jpg",
+      "name": "DAC"
+    },
+    {
+      "logo": "img/uploads/sri.jpg",
+      "name": "Shriram Properties"
     }
   ]
 }
