@@ -95,7 +95,7 @@ const onScroll = () => {
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-const REVEAL = "main h2, main .lede, main .note, .svc, .big, .steps li, .member, .tile, .vcard, .job, .facts, .mv article, .details, .checks li, .faq details, .callout, .quote, .fmsg, form, .about p, .ctaband .wrap > *";
+const REVEAL = "main h2, main .lede, main .note, .svc, .big, .steps li, .member, .tile, .plshow, .pltopics li, .job, .facts, .mv article, .details, .checks li, .faq details, .callout, .quote, .fmsg, form, .about p, .ctaband .wrap > *";
 let revealer = null;
 if (!reduce && "IntersectionObserver" in window) {
   document.documentElement.classList.add("anim");
@@ -365,30 +365,90 @@ if (tEl) fetch("testimonials.json", { cache: "no-cache" }).then(r => r.json()).t
 const ytId = id => /^[\w-]{11}$/.test(id || "") ? id : "";
 const vidEl = $("videoList");
 if ($("ytChannel") && /^https:\/\/(www\.)?youtube\.com\//.test(YOUTUBE_CHANNEL)) $("ytChannel").href = YOUTUBE_CHANNEL;
-load("videos.json", vidEl, (v, i) => {
-  const id = ytId(v.id);
-  return `<button type="button" class="vcard${id ? "" : " sample"}" data-id="${id}" data-t="${esc(v.title)}"${id ? "" : " aria-disabled=\"true\""}>
-    <span class="vth">${id ? `<img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : `<span class="vph">Video coming soon</span>`}<span class="vplay" aria-hidden="true"></span></span>
-    <span class="vt">${esc(v.title)}</span>
-  </button>`;
-}, "Videos will be added soon.");
+// The lead video sits on a large screen with every video in a strip below it. The strip
+// moves on by itself; pointing at a video brings it up, and a click plays it.
+const ytPic = (id, big) => `https://img.youtube.com/vi/${id}/${big ? "maxresdefault" : "hqdefault"}.jpg`;
+const videoShow = rows => {
+  const n = rows.length, many = n > 1;
+  vidEl.innerHTML = `<div class="plglow" aria-hidden="true"></div>
+    <div class="plstage">
+      <button type="button" class="plplay"><span class="plpic"></span><span class="plcap"><span></span></span><span class="plgo" aria-hidden="true"></span></button>
+      ${many && !reduce ? '<button type="button" class="plhold" aria-label="Pause the changing videos"></button>' : ""}
+    </div>
+    ${many ? `<div class="plstrip" data-n="${Math.min(n, 5)}">${rows.map(v => `<button type="button" class="plthumb" data-id="${v.id}" data-t="${esc(v.title)}" aria-label="Play video: ${esc(v.title)}"><span class="plth"><img src="${ytPic(v.id)}" alt="" loading="lazy"><i></i></span><span class="plt">${esc(v.title)}</span></button>`).join("")}</div>` : ""}`;
+  const play = vidEl.querySelector(".plplay"), pic = vidEl.querySelector(".plpic"), glow = vidEl.querySelector(".plglow");
+  const strip = vidEl.querySelector(".plstrip"), thumbs = [...vidEl.querySelectorAll(".plthumb")];
+  let at = -1;
+  // New picture fades in over the old one, which is then dropped.
+  const layer = (box, src, fallback) => {
+    const im = new Image(), old = [...box.children];
+    im.alt = "";
+    // YouTube answers with a tiny grey picture when a video has no large thumbnail.
+    const small = () => { if (fallback && im.src !== fallback) im.src = fallback; };
+    im.onerror = small;
+    im.onload = () => {
+      if (fallback && im.src !== fallback && im.naturalWidth < 200) return small();
+      im.classList.add("on");
+      setTimeout(() => old.forEach(o => o.remove()), 900);
+    };
+    im.src = src;
+    box.append(im);
+  };
+  const show = i => {
+    i = (i + n) % n;
+    if (i === at) return;
+    at = i;
+    const v = rows[i];
+    play.dataset.id = v.id; play.dataset.t = v.title;
+    play.setAttribute("aria-label", `Play video: ${v.title}`);
+    play.querySelector(".plcap span").textContent = v.title;
+    layer(pic, ytPic(v.id, true), ytPic(v.id));
+    layer(glow, ytPic(v.id));
+    thumbs.forEach((t, k) => t.classList.toggle("on", k === i));
+    if (strip && strip.scrollWidth > strip.clientWidth + 2) {
+      const t = thumbs[i], left = t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2;
+      if (!strip.matches(":hover, :focus-within")) strip.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+    }
+  };
+  show(0);
+  thumbs.forEach((t, i) => {
+    t.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(i); });
+    t.addEventListener("focus", () => { if (t.matches(":focus-visible")) show(i); });
+  });
+  const hold = vidEl.querySelector(".plhold");
+  if (!hold) return;
+  // The gold line on the active thumbnail is the timer: when it fills up, the next video comes on.
+  strip.addEventListener("animationend", e => { if (e.animationName === "plfill") show(at + 1); });
+  hold.addEventListener("click", () => {
+    const off = vidEl.classList.toggle("held");
+    hold.setAttribute("aria-label", off ? "Resume the changing videos" : "Pause the changing videos");
+  });
+  vidEl.classList.add("auto", "away");
+  new IntersectionObserver(es => vidEl.classList.toggle("away", !es[es.length - 1].isIntersecting), { threshold: 0.35 }).observe(vidEl);
+};
+if (vidEl) fetch("videos.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+  const rows = listOf(d).filter(v => v && v.title && ytId(v.id));
+  if (!rows.length) throw new Error("no videos");
+  videoShow(rows);
+}).catch(() => { vidEl.innerHTML = '<p class="aempty">Videos will be added soon.</p>'; });
 if (vidEl) {
   const vb = document.createElement("dialog");
   vb.className = "lb vlb";
   vb.innerHTML = '<button type="button" class="lbx" aria-label="Close video">×</button><div class="vframe"></div>';
   document.body.appendChild(vb);
-  const shut = () => { vb.querySelector(".vframe").innerHTML = ""; };
+  const shut = () => { vb.querySelector(".vframe").innerHTML = ""; vidEl.classList.remove("playing"); };
   vb.addEventListener("close", shut);
   vb.querySelector(".lbx").addEventListener("click", () => vb.close());
   vb.addEventListener("click", e => { if (e.target === vb) vb.close(); });
   vidEl.addEventListener("click", e => {
-    const c = e.target.closest(".vcard"); if (!c || !ytId(c.dataset.id)) return;
+    const c = e.target.closest("[data-id]"); if (!c || !ytId(c.dataset.id)) return;
     const f = document.createElement("iframe");
     f.src = `https://www.youtube-nocookie.com/embed/${ytId(c.dataset.id)}?autoplay=1&rel=0`;
     f.title = c.dataset.t || "Property Light video";
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     vb.querySelector(".vframe").replaceChildren(f);
+    vidEl.classList.add("playing");
     try { vb.showModal(); } catch { vb.setAttribute("open", ""); }
   });
 }

@@ -128,14 +128,14 @@ Smooth scrolling uses Lenis (MIT licence), included as `vendor/lenis.min.js`. Vi
 
 ## Property Light videos (Home page)
 
-The video tiles under "Property Light on YouTube" come from `videos.json`. One block per video, in the order shown:
+The videos under "Property Light on YouTube" come from `videos.json`. One block per video, in the order shown. The first one opens on the large screen:
 
 ```json
 { "id": "dQw4w9WgXcQ", "title": "Patta transfer explained" }
 ```
 
 - **id:** the 11-character code from the video link. In `https://www.youtube.com/watch?v=ABCDEFGHIJK` it is `ABCDEFGHIJK`; in `https://youtu.be/ABCDEFGHIJK` it is the part after the slash.
-- The thumbnail is fetched from YouTube automatically, and clicking a tile plays the video in a pop-up.
+- The thumbnail is fetched from YouTube automatically, and clicking a video plays it in a pop-up.
 - Replace or delete the four sample blocks (`"sample": true`).
 - **Channel button:** in `app.js`, set `YOUTUBE_CHANNEL` to your channel link, for example `"https://www.youtube.com/@yourchannel"`. Until then the button opens a YouTube search for Property Light.
 
