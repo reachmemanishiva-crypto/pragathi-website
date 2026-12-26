@@ -173,3 +173,9 @@ The "Ask us" button at the bottom left of every page answers visitors automatica
 - **Working hours, address and phone** also appear in these replies. Change them here when you change them on the Contact page.
 - **Call back requests** go to the same Google Sheet as the enquiry forms, with "Call back asked for in the website chat" in the message.
 - Files: `chat.js` and `chat.css`, added by `app.js` after the page has loaded.
+
+## Search engines (SEO)
+
+- Each page's Google title, description, share preview and business details sit in its `<head>` between `<!-- SEO -->` and `<!-- /SEO -->`. They are written by `seo.py` in the project's build folder; change the text there and run it on this folder (it also rewrites `sitemap.xml` and `robots.txt`).
+- Everything points to https://pragathiproptech.in/. The workers.dev test address sends `noindex`, and www redirects to the main address.
+- Keep uploaded photos small (about 1800 px on the long side). A camera photo straight from the camera can be 10 MB and makes the About page slow.
